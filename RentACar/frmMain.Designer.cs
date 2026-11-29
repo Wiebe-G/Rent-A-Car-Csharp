@@ -32,6 +32,7 @@
             pnlTabTopBarMain = new TableLayoutPanel();
             btnOpenProfileForm = new Button();
             btnOpenEmployeePanel = new Button();
+            btnOpenOpeningHours = new Button();
             pnlTabLayoutMainForm.SuspendLayout();
             pnlTabTopBarMain.SuspendLayout();
             SuspendLayout();
@@ -59,6 +60,7 @@
             pnlTabTopBarMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
             pnlTabTopBarMain.Controls.Add(btnOpenProfileForm, 2, 0);
             pnlTabTopBarMain.Controls.Add(btnOpenEmployeePanel, 0, 0);
+            pnlTabTopBarMain.Controls.Add(btnOpenOpeningHours, 1, 0);
             pnlTabTopBarMain.Dock = DockStyle.Fill;
             pnlTabTopBarMain.Location = new Point(3, 3);
             pnlTabTopBarMain.Name = "pnlTabTopBarMain";
@@ -91,6 +93,15 @@
             btnOpenEmployeePanel.UseVisualStyleBackColor = false;
             btnOpenEmployeePanel.Click += btnOpenEmployeePanel_Click;
             // 
+            // btnOpenOpeningHours
+            // 
+            btnOpenOpeningHours.BackColor = SystemColors.ActiveBorder;
+            btnOpenOpeningHours.Dock = DockStyle.Fill;
+            btnOpenOpeningHours.Name = "btnOpenOpeningHours";
+            btnOpenOpeningHours.Text = "Openingstijden";
+            btnOpenOpeningHours.UseVisualStyleBackColor = false;
+            btnOpenOpeningHours.Click += btnOpenOpeningHours_Click;
+            // 
             // frmMain
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -110,5 +121,6 @@
         private TableLayoutPanel pnlTabTopBarMain;
         private Button btnOpenProfileForm;
         private Button btnOpenEmployeePanel;
+        private Button btnOpenOpeningHours;
     }
 }

@@ -14,6 +14,7 @@ namespace RentACar
         internal frmEmployeeCustomers()
         {
             InitializeComponent();
+            cmbCustomerStatusFilter.SelectedIndex = 0;
         }
 
         private void frmEmployeeCustomers_Load(object sender, EventArgs e)
@@ -26,9 +27,142 @@ namespace RentACar
             LoadCustomers();
         }
 
+        private void cmbCustomerStatusFilter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LoadCustomers();
+        }
+
         private void btnRefreshCustomers_Click(object sender, EventArgs e)
         {
             LoadCustomers();
+        }
+
+        private void btnCancelEdit_Click(object sender, EventArgs e)
+        {
+            ClearCustomerInput();
+        }
+
+        private void btnViewCustomerReservations_Click(object sender, EventArgs e)
+        {
+            if (dgvCustomers.SelectedRows.Count == 0)
+            {
+                MessageBox.Show(
+                    "Selecteer eerst een klant.",
+                    "Geen klant geselecteerd",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+                return;
+            }
+
+            DataGridViewRow row = dgvCustomers.SelectedRows[0];
+            int customerId = Convert.ToInt32(row.Cells["user_id"].Value);
+            string customerName = $"{row.Cells["fname"].Value} {row.Cells["lname"].Value}";
+
+            try
+            {
+                using MySqlConnection connection = new(_passwords.ConnStr);
+                connection.Open();
+
+                const string query = """
+                    SELECT
+                        r.id AS reservering_id,
+                        CONCAT(c.merk, ' ', c.model, ' (', c.kenteken, ')') AS auto,
+                        r.startdate AS ophaalmoment,
+                        r.enddate AS terugbrengmoment,
+                        r.status AS status
+                    FROM reservering r
+                    INNER JOIN reservering_car rc
+                        ON rc.reservering_id = r.id
+                    INNER JOIN car c
+                        ON c.id = rc.car_id
+                    WHERE r.customer_id = @customerId
+                    ORDER BY r.startdate DESC;
+                    """;
+
+                using MySqlCommand command = new(query, connection);
+                command.Parameters.AddWithValue("@customerId", customerId);
+
+                using MySqlDataAdapter adapter = new(command);
+                DataTable reservations = new();
+                adapter.Fill(reservations);
+
+                using Form dialog = new()
+                {
+                    Text = $"Reserveringen van {customerName}",
+                    StartPosition = FormStartPosition.CenterParent,
+                    Size = new Size(900, 500),
+                    MinimumSize = new Size(700, 380)
+                };
+
+                TableLayoutPanel layout = new()
+                {
+                    Dock = DockStyle.Fill,
+                    ColumnCount = 1,
+                    RowCount = 2,
+                    Padding = new Padding(12)
+                };
+                layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+                layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
+                layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+
+                Label lblInfo = new()
+                {
+                    Dock = DockStyle.Fill,
+                    TextAlign = ContentAlignment.MiddleLeft,
+                    Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                    Text = reservations.Rows.Count == 0
+                        ? $"{customerName} heeft nog geen reserveringen."
+                        : $"{reservations.Rows.Count} reservering(en) gevonden voor {customerName}:"
+                };
+
+                DataGridView grid = new()
+                {
+                    Dock = DockStyle.Fill,
+                    DataSource = reservations,
+                    ReadOnly = true,
+                    AllowUserToAddRows = false,
+                    AllowUserToDeleteRows = false,
+                    MultiSelect = false,
+                    RowHeadersVisible = false,
+                    SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+                    AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                    BackgroundColor = SystemColors.Window,
+                    RowTemplate = { Height = 32 }
+                };
+
+                grid.DataBindingComplete += (_, _) =>
+                {
+                    if (grid.Columns["reservering_id"] != null)
+                        grid.Columns["reservering_id"].HeaderText = "#";
+                    if (grid.Columns["auto"] != null)
+                        grid.Columns["auto"].HeaderText = "Auto";
+                    if (grid.Columns["ophaalmoment"] != null)
+                    {
+                        grid.Columns["ophaalmoment"].HeaderText = "Ophaalmoment";
+                        grid.Columns["ophaalmoment"].DefaultCellStyle.Format = "dd-MM-yyyy HH:mm";
+                    }
+                    if (grid.Columns["terugbrengmoment"] != null)
+                    {
+                        grid.Columns["terugbrengmoment"].HeaderText = "Terugbrengmoment";
+                        grid.Columns["terugbrengmoment"].DefaultCellStyle.Format = "dd-MM-yyyy HH:mm";
+                    }
+                    if (grid.Columns["status"] != null)
+                        grid.Columns["status"].HeaderText = "Status";
+                };
+
+                layout.Controls.Add(lblInfo, 0, 0);
+                layout.Controls.Add(grid, 0, 1);
+                dialog.Controls.Add(layout);
+                dialog.ShowDialog(FindForm());
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(
+                    $"De reserveringen konden niet worden geladen.\n\n{exception.Message}",
+                    "Databasefout",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         private void btnAddCustomer_Click(object sender, EventArgs e)
@@ -211,7 +345,12 @@ namespace RentACar
                             @search = ''
                             OR u.fname LIKE @searchLike
                             OR u.lname LIKE @searchLike
+                            OR CONCAT_WS(' ', u.fname, u.lname) LIKE @searchLike
                             OR u.email LIKE @searchLike
+                          )
+                      AND (
+                            @statusFilter = -1
+                            OR u.status = @statusFilter
                           )
                     ORDER BY u.lname, u.fname;
                     """;
@@ -219,9 +358,16 @@ namespace RentACar
                 using MySqlCommand command = new(query, connection);
 
                 string search = txtCustomerSearch.Text.Trim();
+                int statusFilter = cmbCustomerStatusFilter.SelectedIndex switch
+                {
+                    1 => 1,
+                    2 => 0,
+                    _ => -1
+                };
 
                 command.Parameters.AddWithValue("@search", search);
                 command.Parameters.AddWithValue("@searchLike", $"%{search}%");
+                command.Parameters.AddWithValue("@statusFilter", statusFilter);
 
                 using MySqlDataAdapter adapter = new(command);
                 DataTable customers = new();
@@ -306,7 +452,7 @@ namespace RentACar
                 || string.IsNullOrWhiteSpace(txtCity.Text))
             {
                 MessageBox.Show(
-                    "Vul alle verplichte klant en adresgegevens in.",
+                    "Vul alle verplichte klant- en adresgegevens in.",
                     "Ongeldige invoer",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
@@ -329,8 +475,9 @@ namespace RentACar
                 return false;
             }
 
-            if (!_selectedCustomerId.HasValue
-    && txtPassword.Text.Length < 8)
+            bool passwordProvided = !string.IsNullOrWhiteSpace(txtPassword.Text);
+            if ((!_selectedCustomerId.HasValue || passwordProvided)
+                && txtPassword.Text.Length < 8)
             {
                 MessageBox.Show(
                     "Het wachtwoord moet minimaal 8 tekens bevatten.",
@@ -376,6 +523,7 @@ namespace RentACar
             txtPassword.PlaceholderText = string.Empty;
             grpAddCustomer.Text = "Nieuwe klant";
             btnAddCustomer.Text = "Klant toevoegen";
+            btnCancelEdit.Visible = false;
         }
 
         private void btnEditCustomer_Click(object sender, EventArgs e)
@@ -394,7 +542,10 @@ namespace RentACar
             DataGridViewRow row = dgvCustomers.SelectedRows[0];
 
             _selectedCustomerId = Convert.ToInt32(row.Cells["user_id"].Value);
-            _selectedAddressId = Convert.ToInt32(row.Cells["user_address_id"].Value);
+            object? addressValue = row.Cells["user_address_id"].Value;
+            _selectedAddressId = addressValue == null || addressValue == DBNull.Value
+                ? null
+                : Convert.ToInt32(addressValue);
 
             txtFirstName.Text = Convert.ToString(row.Cells["fname"].Value) ?? string.Empty;
             txtLastName.Text = Convert.ToString(row.Cells["lname"].Value) ?? string.Empty;
@@ -411,11 +562,23 @@ namespace RentACar
 
             grpAddCustomer.Text = "Klant bewerken";
             btnAddCustomer.Text = "Wijzigingen opslaan";
+            btnCancelEdit.Visible = true;
         }
 
         private void UpdateCustomer()
         {
             if (!ValidateCustomerInput())
+            {
+                return;
+            }
+
+            DialogResult confirmation = MessageBox.Show(
+                $"Weet je zeker dat je de gegevens van {txtFirstName.Text.Trim()} {txtLastName.Text.Trim()} wilt wijzigen?",
+                "Wijziging bevestigen",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirmation != DialogResult.Yes)
             {
                 return;
             }
@@ -439,7 +602,7 @@ namespace RentACar
 
                 duplicateEmailCommand.Parameters.AddWithValue(
                     "@user_id",
-                    _selectedCustomerId.Value);
+                    _selectedCustomerId!.Value);
                 duplicateEmailCommand.Parameters.AddWithValue(
                     "@email",
                     txtEmail.Text.Trim());
@@ -458,61 +621,86 @@ namespace RentACar
                     return;
                 }
 
-                const string addressQuery = """
-                    UPDATE user_address
-                    SET
-                        streetname = @streetname,
-                        zipcode = @zipcode,
-                        city = @city
-                    WHERE id = @id;
-                    """;
+                long addressId;
+                if (_selectedAddressId.HasValue)
+                {
+                    const string addressQuery = """
+                        UPDATE user_address
+                        SET
+                            streetname = @streetname,
+                            zipcode = @zipcode,
+                            city = @city
+                        WHERE id = @id;
+                        """;
 
-                using MySqlCommand addressCommand =
-                    new(addressQuery, connection, transaction);
+                    using MySqlCommand addressCommand =
+                        new(addressQuery, connection, transaction);
 
-                addressCommand.Parameters.AddWithValue(
-                    "@id",
-                    _selectedAddressId.Value);
-                addressCommand.Parameters.AddWithValue(
-                    "@streetname",
-                    txtStreetname.Text.Trim());
-                addressCommand.Parameters.AddWithValue(
-                    "@zipcode",
-                    txtZipcode.Text.Trim());
-                addressCommand.Parameters.AddWithValue(
-                    "@city",
-                    txtCity.Text.Trim());
+                    addressCommand.Parameters.AddWithValue("@id", _selectedAddressId.Value);
+                    addressCommand.Parameters.AddWithValue("@streetname", txtStreetname.Text.Trim());
+                    addressCommand.Parameters.AddWithValue("@zipcode", txtZipcode.Text.Trim());
+                    addressCommand.Parameters.AddWithValue("@city", txtCity.Text.Trim());
 
-                addressCommand.ExecuteNonQuery();
+                    addressCommand.ExecuteNonQuery();
+                    addressId = _selectedAddressId.Value;
+                }
+                else
+                {
+                    const string insertAddressQuery = """
+                        INSERT INTO user_address (streetname, zipcode, city)
+                        VALUES (@streetname, @zipcode, @city);
+                        """;
 
-                const string userQuery = """
-                    UPDATE `user`
-                    SET
-                        fname = @fname,
-                        lname = @lname,
-                        email = @email,
-                        status = @status,
-                        updated_at = @updated_at
-                    WHERE user_id = @user_id;
-                    """;
+                    using MySqlCommand insertAddressCommand =
+                        new(insertAddressQuery, connection, transaction);
+
+                    insertAddressCommand.Parameters.AddWithValue("@streetname", txtStreetname.Text.Trim());
+                    insertAddressCommand.Parameters.AddWithValue("@zipcode", txtZipcode.Text.Trim());
+                    insertAddressCommand.Parameters.AddWithValue("@city", txtCity.Text.Trim());
+
+                    insertAddressCommand.ExecuteNonQuery();
+                    addressId = insertAddressCommand.LastInsertedId;
+                }
+
+                bool updatePassword = !string.IsNullOrWhiteSpace(txtPassword.Text);
+                string userQuery = updatePassword
+                    ? """
+                      UPDATE `user`
+                      SET
+                          user_address_id = @address_id,
+                          fname = @fname,
+                          lname = @lname,
+                          email = @email,
+                          password = @password,
+                          updated_at = @updated_at
+                      WHERE user_id = @user_id;
+                      """
+                    : """
+                      UPDATE `user`
+                      SET
+                          user_address_id = @address_id,
+                          fname = @fname,
+                          lname = @lname,
+                          email = @email,
+                          updated_at = @updated_at
+                      WHERE user_id = @user_id;
+                      """;
 
                 using MySqlCommand userCommand =
                     new(userQuery, connection, transaction);
 
-                userCommand.Parameters.AddWithValue(
-                    "@user_id",
-                    _selectedCustomerId.Value);
-                userCommand.Parameters.AddWithValue(
-                    "@fname",
-                    txtFirstName.Text.Trim());
-                userCommand.Parameters.AddWithValue(
-                    "@lname",
-                    txtLastName.Text.Trim());
-                userCommand.Parameters.AddWithValue(
-                    "@email",
-                    txtEmail.Text.Trim());
-                userCommand.Parameters.AddWithValue("@status", 1);
+                userCommand.Parameters.AddWithValue("@user_id", _selectedCustomerId.Value);
+                userCommand.Parameters.AddWithValue("@address_id", addressId);
+                userCommand.Parameters.AddWithValue("@fname", txtFirstName.Text.Trim());
+                userCommand.Parameters.AddWithValue("@lname", txtLastName.Text.Trim());
+                userCommand.Parameters.AddWithValue("@email", txtEmail.Text.Trim());
                 userCommand.Parameters.AddWithValue("@updated_at", DateTime.Now);
+
+                if (updatePassword)
+                {
+                    string passwordHash = BC.HashPassword(txtPassword.Text, workFactor: 12);
+                    userCommand.Parameters.AddWithValue("@password", passwordHash);
+                }
 
                 userCommand.ExecuteNonQuery();
 
@@ -526,6 +714,14 @@ namespace RentACar
 
                 ClearCustomerInput();
                 LoadCustomers();
+            }
+            catch (MySqlException exception) when (exception.Number == 1062)
+            {
+                MessageBox.Show(
+                    "Er bestaat al een klant met dit e-mailadres.",
+                    "E-mailadres bestaat al",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
             }
             catch (Exception exception)
             {
@@ -670,10 +866,10 @@ namespace RentACar
                 connection.Open();
 
                 const string reservationCheckQuery = """
-            SELECT COUNT(*)
-            FROM reservering
-            WHERE customer_id = @customer_id;
-            """;
+                    SELECT COUNT(*)
+                    FROM reservering
+                    WHERE customer_id = @customer_id;
+                    """;
 
                 using MySqlCommand reservationCheckCommand =
                     new(reservationCheckQuery, connection);
@@ -701,11 +897,11 @@ namespace RentACar
                 using MySqlTransaction transaction = connection.BeginTransaction();
 
                 const string addressIdQuery = """
-            SELECT user_address_id
-            FROM `user`
-            WHERE user_id = @customer_id
-              AND role_id = 1;
-            """;
+                    SELECT user_address_id
+                    FROM `user`
+                    WHERE user_id = @customer_id
+                      AND role_id = 1;
+                    """;
 
                 using MySqlCommand addressIdCommand =
                     new(addressIdQuery, connection, transaction);
@@ -732,10 +928,10 @@ namespace RentACar
                 int addressId = Convert.ToInt32(addressIdResult);
 
                 const string deleteUserQuery = """
-            DELETE FROM `user`
-            WHERE user_id = @customer_id
-              AND role_id = 1;
-            """;
+                    DELETE FROM `user`
+                    WHERE user_id = @customer_id
+                      AND role_id = 1;
+                    """;
 
                 using MySqlCommand deleteUserCommand =
                     new(deleteUserQuery, connection, transaction);
@@ -760,15 +956,15 @@ namespace RentACar
                 }
 
                 const string deleteAddressQuery = """
-            DELETE FROM user_address
-            WHERE id = @address_id
-              AND NOT EXISTS
-              (
-                  SELECT 1
-                  FROM `user`
-                  WHERE user_address_id = @address_id
-              );
-            """;
+                    DELETE FROM user_address
+                    WHERE id = @address_id
+                      AND NOT EXISTS
+                      (
+                          SELECT 1
+                          FROM `user`
+                          WHERE user_address_id = @address_id
+                      );
+                    """;
 
                 using MySqlCommand deleteAddressCommand =
                     new(deleteAddressQuery, connection, transaction);

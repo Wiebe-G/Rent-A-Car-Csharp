@@ -130,9 +130,9 @@ namespace RentACar
                 return false;
             }
 
-            if (Dagprijs.Equals(null))
+            if (Dagprijs <= 0)
             {
-                MessageBox.Show("Geen dagprijs ingevuld. We doen hier niet aan liefdadigheid.");
+                MessageBox.Show("Geen geldige dagprijs ingevuld. De dagprijs moet groter zijn dan 0.");
                 return false;
             }
 
@@ -143,7 +143,7 @@ namespace RentACar
                 || Status.Length > 255
                 )
             {
-                MessageBox.Show("In");
+                MessageBox.Show("Invoer mag maximaal 255 karakters zijn.");
                 return false;
             }
 
@@ -157,9 +157,25 @@ namespace RentACar
             {
                 conn.Open();
 
+                using (var duplicateCmd = conn.CreateCommand())
+                {
+                    duplicateCmd.CommandText = "SELECT COUNT(*) FROM car WHERE LOWER(kenteken) = LOWER(@kenteken)";
+                    duplicateCmd.Parameters.AddWithValue("@kenteken", Kenteken);
+
+                    if (Convert.ToInt32(duplicateCmd.ExecuteScalar()) > 0)
+                    {
+                        MessageBox.Show(
+                            "Er bestaat al een auto met dit kenteken.",
+                            "Kenteken bestaat al",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning);
+                        return false;
+                    }
+                }
+
                 using var cmd = conn.CreateCommand();
 
-                cmd.CommandText = "INSERT INTO car (merk, model, kenteken, type, dagprijs, Status) " +
+                cmd.CommandText = "INSERT INTO car (merk, model, kenteken, type, dagprijs, status) " +
                     "VALUES (@merk, @model, @kenteken, @type, @dagprijs, @status)";
                 cmd.Parameters.AddWithValue("@merk", Merk);
                 cmd.Parameters.AddWithValue("@model", Model);
@@ -175,13 +191,23 @@ namespace RentACar
                     MessageBox.Show("Er is een fout opgetreden tijdens het maken van de auto. Probeer het opnieuw.");
                     return false;
                 }
+
+                return true;
+            }
+            catch (MySqlException ex) when (ex.Number == 1062)
+            {
+                MessageBox.Show(
+                    "Er bestaat al een auto met dit kenteken.",
+                    "Kenteken bestaat al",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return false;
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Fout opgetreden: {ex.Message} \nStacktrace: {ex.StackTrace}");
+                MessageBox.Show($"Fout opgetreden: {ex.Message}");
+                return false;
             }
-
-            return true;
         }
 
         internal void OpenAddCarTab()

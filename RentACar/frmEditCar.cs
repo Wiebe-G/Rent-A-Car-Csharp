@@ -84,13 +84,13 @@ namespace RentACar
 
         private void btnSaveChanges_Click(object sender, EventArgs e)
         {
-            string Merk = txtMerkEdit.Text;
-            string Model = txtModelEdit.Text;
-            string Kenteken = txtKentekenEdit.Text;
-            string Type = txtTypeEdit.Text;
+            string Merk = txtMerkEdit.Text.Trim();
+            string Model = txtModelEdit.Text.Trim();
+            string Kenteken = txtKentekenEdit.Text.Trim();
+            string Type = txtTypeEdit.Text.Trim();
             decimal Dagprijs = numDagprijsEdit.Value;
             string Status = cmbStatusEdit.SelectedItem?.ToString()
-    ?? string.Empty;
+                ?? string.Empty;
             if (!ValidateInput(Merk, Model, Kenteken, Type, Dagprijs, Status)) return;
 
             DialogResult confirmation = MessageBox.Show(
@@ -137,7 +137,11 @@ namespace RentACar
                 return false;
             }
 
-            if (Merk.Length > 255 || Kenteken.Length > 255 || Type.Length > 255 | Status.Length > 255)
+            if (Merk.Length > 255
+                || Model.Length > 255
+                || Kenteken.Length > 255
+                || Type.Length > 255
+                || Status.Length > 255)
             {
                 MessageBox.Show("Input mag maximaal 255 karakters zijn.");
                 return false;
@@ -165,9 +169,26 @@ namespace RentACar
             {
                 conn.Open();
 
+                using (var duplicateCmd = conn.CreateCommand())
+                {
+                    duplicateCmd.CommandText = "SELECT COUNT(*) FROM car WHERE LOWER(kenteken) = LOWER(@kenteken) AND id != @id";
+                    duplicateCmd.Parameters.AddWithValue("@kenteken", Kenteken);
+                    duplicateCmd.Parameters.AddWithValue("@id", _car.id);
+
+                    if (Convert.ToInt32(duplicateCmd.ExecuteScalar()) > 0)
+                    {
+                        MessageBox.Show(
+                            "Er bestaat al een andere auto met dit kenteken.",
+                            "Kenteken bestaat al",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning);
+                        return false;
+                    }
+                }
+
                 using var cmd = conn.CreateCommand();
 
-                cmd.CommandText = "UPDATE car set merk=@merk, model=@model, kenteken=@kenteken, type=@type, dagprijs=@dagprijs, status=@status " +
+                cmd.CommandText = "UPDATE car SET merk=@merk, model=@model, kenteken=@kenteken, type=@type, dagprijs=@dagprijs, status=@status " +
                     "WHERE id=@id";
                 cmd.Parameters.AddWithValue("@merk", Merk);
                 cmd.Parameters.AddWithValue("@model", Model);
@@ -184,35 +205,71 @@ namespace RentACar
                     MessageBox.Show("Auto kon niet worden bijgewerkt. Probeer het later opnieuw.");
                     return false;
                 }
+
+                return true;
+            }
+            catch (MySqlException ex) when (ex.Number == 1062)
+            {
+                MessageBox.Show(
+                    "Er bestaat al een andere auto met dit kenteken.",
+                    "Kenteken bestaat al",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return false;
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Er is een fout opgetreden. {ex.Message} \nStacktrace: {ex.StackTrace} \n{ex.Data}");
+                MessageBox.Show($"Er is een fout opgetreden. {ex.Message}");
+                return false;
             }
-
-
-            return true;
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            DialogResult result = MessageBox.Show("Weet je zeker dat je de auto wil verwijderen?",
-                "Bevestig",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning);
-            if (result == DialogResult.No)
-            {
-                MessageBox.Show("Ok");
-                return;
-            }
             using MySqlConnection conn = new(passwords.ConnStr);
 
             try
             {
                 conn.Open();
 
+                using (var checkCmd = conn.CreateCommand())
+                {
+                    checkCmd.CommandText = """
+                        SELECT COUNT(*)
+                        FROM reservering r
+                        INNER JOIN reservering_car rc
+                            ON rc.reservering_id = r.id
+                        WHERE rc.car_id = @id
+                          AND r.enddate >= NOW()
+                          AND r.status <> 'geannuleerd';
+                        """;
+                    checkCmd.Parameters.AddWithValue("@id", _car.id);
+
+                    int futureReservations = Convert.ToInt32(checkCmd.ExecuteScalar());
+                    if (futureReservations > 0)
+                    {
+                        MessageBox.Show(
+                            $"Deze auto kan niet worden verwijderd omdat er nog {futureReservations} toekomstige of lopende reservering(en) aan gekoppeld zijn.\n\n"
+                            + "Zet de auto eventueel op 'buiten gebruik' in plaats van verwijderen.",
+                            "Auto kan niet worden verwijderd",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning);
+                        return;
+                    }
+                }
+
+                DialogResult result = MessageBox.Show(
+                    $"Weet je zeker dat je {_car.merk} {_car.model} ({_car.kenteken}) wilt verwijderen?",
+                    "Bevestig verwijderen",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning);
+                if (result != DialogResult.Yes)
+                {
+                    return;
+                }
+
                 using var cmd = conn.CreateCommand();
-                cmd.CommandText = "UPDATE car set deleted_at=@time WHERE id=@id";
+                cmd.CommandText = "UPDATE car SET deleted_at=@time WHERE id=@id";
                 cmd.Parameters.AddWithValue("@time", DateTime.Now);
                 cmd.Parameters.AddWithValue("@id", _car.id);
 
@@ -223,12 +280,17 @@ namespace RentACar
                     MessageBox.Show("Kon niet verwijderen. Probeer het later opnieuw.");
                     return;
                 }
-                MessageBox.Show("Auto verwijderd");
 
+                MessageBox.Show(
+                    "Auto succesvol verwijderd.",
+                    "Verwijderd",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+                this.Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Er is een fout opgetreden. {ex.Message} \nStacktrace: {ex.StackTrace} \n{ex.Data}");
+                MessageBox.Show($"Er is een fout opgetreden. {ex.Message}");
             }
         }
     }
