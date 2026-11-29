@@ -29,7 +29,17 @@
         private void InitializeComponent()
         {
             pnlTabOpeningTimesLayout = new TableLayoutPanel();
+            pnlTabOpeningTimesHeaders = new TableLayoutPanel();
+            pnlTabSchedule = new TableLayoutPanel();
+            pnlTabTimeHeaders = new TableLayoutPanel();
+            pnlTabOpeningTimesFooter = new TableLayoutPanel();
             pnlTabOpeningTimes = new TableLayoutPanel();
+            lblTitle = new Label();
+            lblDayHeader = new Label();
+            lblOpenHeader = new Label();
+            lblCloseHeader = new Label();
+            lblClosedHeader = new Label();
+            lblStatus = new Label();
             dateTimeTue = new DateTimePicker();
             dateTimeWed = new DateTimePicker();
             dateTimeThu = new DateTimePicker();
@@ -61,27 +71,112 @@
             label7 = new Label();
             btnSaveChanges = new Button();
             pnlTabOpeningTimesLayout.SuspendLayout();
+            pnlTabOpeningTimesHeaders.SuspendLayout();
+            pnlTabSchedule.SuspendLayout();
+            pnlTabTimeHeaders.SuspendLayout();
+            pnlTabOpeningTimesFooter.SuspendLayout();
             pnlTabOpeningTimes.SuspendLayout();
             pnlTabDayLabels.SuspendLayout();
             SuspendLayout();
             // 
             // pnlTabOpeningTimesLayout
             // 
-            pnlTabOpeningTimesLayout.ColumnCount = 3;
-            pnlTabOpeningTimesLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-            pnlTabOpeningTimesLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60F));
-            pnlTabOpeningTimesLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-            pnlTabOpeningTimesLayout.Controls.Add(pnlTabOpeningTimes, 1, 0);
-            pnlTabOpeningTimesLayout.Controls.Add(pnlTabDayLabels, 0, 0);
-            pnlTabOpeningTimesLayout.Controls.Add(btnSaveChanges, 1, 1);
+            pnlTabOpeningTimesLayout.ColumnCount = 1;
+            pnlTabOpeningTimesLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            pnlTabOpeningTimesLayout.RowCount = 4;
+            pnlTabOpeningTimesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 58F));
+            pnlTabOpeningTimesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+            pnlTabOpeningTimesLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            pnlTabOpeningTimesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 58F));
+            pnlTabOpeningTimesLayout.Controls.Add(lblTitle, 0, 0);
+            pnlTabOpeningTimesLayout.Controls.Add(pnlTabOpeningTimesHeaders, 0, 1);
+            pnlTabOpeningTimesLayout.Controls.Add(pnlTabSchedule, 0, 2);
+            pnlTabOpeningTimesLayout.Controls.Add(pnlTabOpeningTimesFooter, 0, 3);
             pnlTabOpeningTimesLayout.Dock = DockStyle.Fill;
-            pnlTabOpeningTimesLayout.Location = new Point(0, 0);
+            pnlTabOpeningTimesLayout.Padding = new Padding(18, 12, 18, 12);
             pnlTabOpeningTimesLayout.Name = "pnlTabOpeningTimesLayout";
-            pnlTabOpeningTimesLayout.RowCount = 2;
-            pnlTabOpeningTimesLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 75F));
-            pnlTabOpeningTimesLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
             pnlTabOpeningTimesLayout.Size = new Size(1182, 493);
             pnlTabOpeningTimesLayout.TabIndex = 0;
+            // 
+            // lblTitle
+            // 
+            lblTitle.Dock = DockStyle.Fill;
+            lblTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblTitle.Text = "Openingstijden beheren";
+            lblTitle.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // pnlTabOpeningTimesHeaders
+            // 
+            pnlTabOpeningTimesHeaders.ColumnCount = 2;
+            pnlTabOpeningTimesHeaders.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            pnlTabOpeningTimesHeaders.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 75F));
+            pnlTabOpeningTimesHeaders.Controls.Add(lblDayHeader, 0, 0);
+            pnlTabOpeningTimesHeaders.Controls.Add(pnlTabTimeHeaders, 1, 0);
+            pnlTabOpeningTimesHeaders.Dock = DockStyle.Fill;
+            pnlTabOpeningTimesHeaders.RowCount = 1;
+            pnlTabOpeningTimesHeaders.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            // 
+            // lblDayHeader
+            // 
+            lblDayHeader.Dock = DockStyle.Fill;
+            lblDayHeader.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblDayHeader.Text = "Dag";
+            lblDayHeader.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // pnlTabTimeHeaders
+            // 
+            pnlTabTimeHeaders.ColumnCount = 3;
+            pnlTabTimeHeaders.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
+            pnlTabTimeHeaders.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
+            pnlTabTimeHeaders.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            pnlTabTimeHeaders.Controls.Add(lblOpenHeader, 0, 0);
+            pnlTabTimeHeaders.Controls.Add(lblCloseHeader, 1, 0);
+            pnlTabTimeHeaders.Controls.Add(lblClosedHeader, 2, 0);
+            pnlTabTimeHeaders.Dock = DockStyle.Fill;
+            pnlTabTimeHeaders.RowCount = 1;
+            pnlTabTimeHeaders.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            // 
+            // header labels
+            // 
+            lblOpenHeader.Dock = DockStyle.Fill;
+            lblOpenHeader.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblOpenHeader.Text = "Open vanaf";
+            lblOpenHeader.TextAlign = ContentAlignment.MiddleCenter;
+            lblCloseHeader.Dock = DockStyle.Fill;
+            lblCloseHeader.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblCloseHeader.Text = "Open tot";
+            lblCloseHeader.TextAlign = ContentAlignment.MiddleCenter;
+            lblClosedHeader.Dock = DockStyle.Fill;
+            lblClosedHeader.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblClosedHeader.Text = "Gesloten";
+            lblClosedHeader.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // pnlTabSchedule
+            // 
+            pnlTabSchedule.ColumnCount = 2;
+            pnlTabSchedule.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            pnlTabSchedule.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 75F));
+            pnlTabSchedule.Controls.Add(pnlTabDayLabels, 0, 0);
+            pnlTabSchedule.Controls.Add(pnlTabOpeningTimes, 1, 0);
+            pnlTabSchedule.Dock = DockStyle.Fill;
+            pnlTabSchedule.RowCount = 1;
+            pnlTabSchedule.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            // 
+            // pnlTabOpeningTimesFooter
+            // 
+            pnlTabOpeningTimesFooter.ColumnCount = 2;
+            pnlTabOpeningTimesFooter.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            pnlTabOpeningTimesFooter.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150F));
+            pnlTabOpeningTimesFooter.Controls.Add(lblStatus, 0, 0);
+            pnlTabOpeningTimesFooter.Controls.Add(btnSaveChanges, 1, 0);
+            pnlTabOpeningTimesFooter.Dock = DockStyle.Fill;
+            pnlTabOpeningTimesFooter.RowCount = 1;
+            pnlTabOpeningTimesFooter.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            // 
+            // lblStatus
+            // 
+            lblStatus.Dock = DockStyle.Fill;
+            lblStatus.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // pnlTabOpeningTimes
             // 
@@ -121,6 +216,7 @@
             pnlTabOpeningTimes.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
             pnlTabOpeningTimes.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
             pnlTabOpeningTimes.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
+            pnlTabOpeningTimes.Padding = new Padding(4, 0, 4, 0);
             pnlTabOpeningTimes.Size = new Size(703, 363);
             pnlTabOpeningTimes.TabIndex = 0;
             // 
@@ -438,7 +534,8 @@
             btnSaveChanges.Name = "btnSaveChanges";
             btnSaveChanges.Size = new Size(94, 29);
             btnSaveChanges.TabIndex = 2;
-            btnSaveChanges.Text = "Sla op";
+            btnSaveChanges.Text = "Opslaan";
+            btnSaveChanges.Dock = DockStyle.Fill;
             btnSaveChanges.UseVisualStyleBackColor = true;
             btnSaveChanges.Click += btnSaveChanges_Click;
             // 
@@ -451,6 +548,10 @@
             Name = "userCtrlAdminOpeningTimes";
             Size = new Size(1182, 493);
             pnlTabOpeningTimesLayout.ResumeLayout(false);
+            pnlTabOpeningTimesHeaders.ResumeLayout(false);
+            pnlTabSchedule.ResumeLayout(false);
+            pnlTabTimeHeaders.ResumeLayout(false);
+            pnlTabOpeningTimesFooter.ResumeLayout(false);
             pnlTabOpeningTimes.ResumeLayout(false);
             pnlTabOpeningTimes.PerformLayout();
             pnlTabDayLabels.ResumeLayout(false);
@@ -461,7 +562,17 @@
         #endregion
 
         private TableLayoutPanel pnlTabOpeningTimesLayout;
+        private TableLayoutPanel pnlTabOpeningTimesHeaders;
+        private TableLayoutPanel pnlTabSchedule;
+        private TableLayoutPanel pnlTabTimeHeaders;
+        private TableLayoutPanel pnlTabOpeningTimesFooter;
         private TableLayoutPanel pnlTabOpeningTimes;
+        private Label lblTitle;
+        private Label lblDayHeader;
+        private Label lblOpenHeader;
+        private Label lblCloseHeader;
+        private Label lblClosedHeader;
+        private Label lblStatus;
         private DateTimePicker dateTimeTue;
         private DateTimePicker dateTimeWed;
         private DateTimePicker dateTimeThu;

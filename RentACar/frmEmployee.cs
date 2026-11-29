@@ -17,6 +17,7 @@ namespace RentACar
         private readonly Passwords _passwords = new();
         private frmEmployeeCustomers? _customersControl;
         private frmEmployeeDayOverview? _dayOverviewControl;
+        private userCtrlAdminOpeningTimes? _openingTimesControl;
         internal frmEmployee(User user)
         {
             InitializeComponent();
@@ -289,6 +290,11 @@ namespace RentACar
                 _dayOverviewControl.Visible = false;
             }
 
+            if (_openingTimesControl != null)
+            {
+                _openingTimesControl.Visible = false;
+            }
+
             pnlTabTopBarEmployee.Visible = true;
             dgvCars.Visible = true;
             dgvCars.BringToFront();
@@ -299,6 +305,16 @@ namespace RentACar
             pnlTabTopBarEmployee.Visible = false;
             dgvCars.Visible = false;
 
+            if (_dayOverviewControl != null)
+            {
+                _dayOverviewControl.Visible = false;
+            }
+
+            if (_openingTimesControl != null)
+            {
+                _openingTimesControl.Visible = false;
+            }
+
             if (_customersControl == null)
             {
                 _customersControl = new frmEmployeeCustomers
@@ -307,7 +323,8 @@ namespace RentACar
                     Margin = new Padding(0)
                 };
 
-                pnlEmployeeContent.Controls.Add(_customersControl);
+                pnlEmployeeContent.Controls.Add(_customersControl, 0, 0);
+                pnlEmployeeContent.SetRowSpan(_customersControl, 2);
             }
 
             _customersControl.Visible = true;
@@ -324,6 +341,11 @@ namespace RentACar
                 _customersControl.Visible = false;
             }
 
+            if (_openingTimesControl != null)
+            {
+                _openingTimesControl.Visible = false;
+            }
+
             if (_dayOverviewControl == null)
             {
                 _dayOverviewControl = new frmEmployeeDayOverview
@@ -332,7 +354,8 @@ namespace RentACar
                     Margin = new Padding(0)
                 };
 
-                pnlEmployeeContent.Controls.Add(_dayOverviewControl, 0, 1);
+                pnlEmployeeContent.Controls.Add(_dayOverviewControl, 0, 0);
+                pnlEmployeeContent.SetRowSpan(_dayOverviewControl, 2);
             }
 
             _dayOverviewControl.Visible = true;
@@ -341,11 +364,33 @@ namespace RentACar
 
         private void btnOpeningHours_Click(object sender, EventArgs e)
         {
-            MessageBox.Show(
-                "De openingstijden worden later toegevoegd.",
-                "Nog niet beschikbaar",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            pnlTabTopBarEmployee.Visible = false;
+            dgvCars.Visible = false;
+
+            if (_customersControl != null)
+            {
+                _customersControl.Visible = false;
+            }
+
+            if (_dayOverviewControl != null)
+            {
+                _dayOverviewControl.Visible = false;
+            }
+
+            if (_openingTimesControl == null)
+            {
+                _openingTimesControl = new userCtrlAdminOpeningTimes(canEdit: false)
+                {
+                    Dock = DockStyle.Fill,
+                    Margin = new Padding(0)
+                };
+
+                pnlEmployeeContent.Controls.Add(_openingTimesControl, 0, 0);
+                pnlEmployeeContent.SetRowSpan(_openingTimesControl, 2);
+            }
+
+            _openingTimesControl.Visible = true;
+            _openingTimesControl.BringToFront();
         }
     }
 }
