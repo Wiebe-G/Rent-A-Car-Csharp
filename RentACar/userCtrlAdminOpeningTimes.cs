@@ -1,7 +1,5 @@
 ﻿using MySql.Data.MySqlClient;
 
-using MySql.Data.MySqlClient;
-
 namespace RentACar
 {
     public partial class userCtrlAdminOpeningTimes : UserControl
@@ -36,23 +34,14 @@ namespace RentACar
                     timePicker.Format = DateTimePickerFormat.Custom;
                     timePicker.CustomFormat = "HH:mm";
                     timePicker.ShowUpDown = true;
-                    timePicker.Dock = DockStyle.Fill;
-                    timePicker.Margin = new Padding(8, 5, 8, 5);
+                    timePicker.Dock = DockStyle.None;
+                    timePicker.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+                    timePicker.Margin = new Padding(10, 0, 10, 0);
                 }
 
                 day.Open.Value = DateTime.Today.AddHours(9);
                 day.Close.Value = DateTime.Today.AddHours(17);
                 day.Closed.Enabled = canEdit;
-            }
-
-            foreach (Label dayLabel in new[]
-            {
-                label1, label2, label3, label4, label5, label6, label7
-            })
-            {
-                dayLabel.AutoSize = false;
-                dayLabel.Dock = DockStyle.Fill;
-                dayLabel.TextAlign = ContentAlignment.MiddleLeft;
             }
 
             lblTitle.Text = canEdit
@@ -61,6 +50,19 @@ namespace RentACar
             btnSaveChanges.Visible = canEdit;
             btnSaveChanges.Enabled = false;
             LoadOpeningTimes();
+        }
+
+        private static void ApplyClosedDisplay(
+            DateTimePicker openPicker,
+            DateTimePicker closePicker,
+            bool isClosed,
+            bool canEdit)
+        {
+            openPicker.Enabled = canEdit && !isClosed;
+            closePicker.Enabled = canEdit && !isClosed;
+            string format = isClosed ? "'Gesloten'" : "HH:mm";
+            openPicker.CustomFormat = format;
+            closePicker.CustomFormat = format;
         }
 
         private void LoadOpeningTimes()
@@ -105,8 +107,6 @@ namespace RentACar
                     bool isClosed = !open.HasValue || !close.HasValue;
 
                     dayControls.Closed.Checked = isClosed;
-                    dayControls.Open.Enabled = _canEdit && !isClosed;
-                    dayControls.Close.Enabled = _canEdit && !isClosed;
 
                     if (!isClosed)
                     {
@@ -114,6 +114,7 @@ namespace RentACar
                         dayControls.Close.Value = DateTime.Today.Add(close!.Value.ToTimeSpan());
                     }
 
+                    ApplyClosedDisplay(dayControls.Open, dayControls.Close, isClosed, _canEdit);
                 }
 
                 string[] missingDays = _dayControls
@@ -130,7 +131,7 @@ namespace RentACar
                 btnSaveChanges.Enabled = _canEdit;
                 lblStatus.Text = _canEdit
                     ? "Stel per dag de tijden in en sla de wijzigingen op."
-                    : "Dit is het overzicht van de openingstijden.";
+                    : "Dit is het overzicht van de openingstijden (alleen lezen).";
             }
             catch (Exception exception)
             {
@@ -158,8 +159,7 @@ namespace RentACar
                     continue;
                 }
 
-                day.Open.Enabled = _canEdit && !closedCheckBox.Checked;
-                day.Close.Enabled = _canEdit && !closedCheckBox.Checked;
+                ApplyClosedDisplay(day.Open, day.Close, closedCheckBox.Checked, _canEdit);
                 break;
             }
         }
@@ -192,6 +192,17 @@ namespace RentACar
                 }
 
                 openingTimes.Add(day.Day, (open, close));
+            }
+
+            DialogResult confirmation = MessageBox.Show(
+                "Weet je zeker dat je de gewijzigde openingstijden wilt opslaan?",
+                "Openingstijden opslaan",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirmation != DialogResult.Yes)
+            {
+                return;
             }
 
             SaveOpeningTimes(openingTimes);

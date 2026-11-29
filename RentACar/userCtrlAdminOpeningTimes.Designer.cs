@@ -2,15 +2,8 @@
 {
     partial class userCtrlAdminOpeningTimes
     {
-        /// <summary> 
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary> 
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,10 +15,6 @@
 
         #region Component Designer generated code
 
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             pnlTabOpeningTimesLayout = new TableLayoutPanel();
@@ -78,53 +67,57 @@
             pnlTabOpeningTimes.SuspendLayout();
             pnlTabDayLabels.SuspendLayout();
             SuspendLayout();
-            // 
+            //
             // pnlTabOpeningTimesLayout
-            // 
+            //
             pnlTabOpeningTimesLayout.ColumnCount = 1;
             pnlTabOpeningTimesLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            pnlTabOpeningTimesLayout.RowCount = 4;
-            pnlTabOpeningTimesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 58F));
-            pnlTabOpeningTimesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+            pnlTabOpeningTimesLayout.RowCount = 5;
+            pnlTabOpeningTimesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 52F));
+            pnlTabOpeningTimesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
+            pnlTabOpeningTimesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 350F));
             pnlTabOpeningTimesLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            pnlTabOpeningTimesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 58F));
+            pnlTabOpeningTimesLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 52F));
             pnlTabOpeningTimesLayout.Controls.Add(lblTitle, 0, 0);
             pnlTabOpeningTimesLayout.Controls.Add(pnlTabOpeningTimesHeaders, 0, 1);
             pnlTabOpeningTimesLayout.Controls.Add(pnlTabSchedule, 0, 2);
-            pnlTabOpeningTimesLayout.Controls.Add(pnlTabOpeningTimesFooter, 0, 3);
+            pnlTabOpeningTimesLayout.Controls.Add(pnlTabOpeningTimesFooter, 0, 4);
             pnlTabOpeningTimesLayout.Dock = DockStyle.Fill;
-            pnlTabOpeningTimesLayout.Padding = new Padding(18, 12, 18, 12);
+            pnlTabOpeningTimesLayout.Padding = new Padding(12, 8, 12, 8);
             pnlTabOpeningTimesLayout.Name = "pnlTabOpeningTimesLayout";
-            pnlTabOpeningTimesLayout.Size = new Size(1182, 493);
+            pnlTabOpeningTimesLayout.Size = new Size(1182, 560);
             pnlTabOpeningTimesLayout.TabIndex = 0;
-            // 
+            //
             // lblTitle
-            // 
+            //
             lblTitle.Dock = DockStyle.Fill;
-            lblTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
             lblTitle.Text = "Openingstijden beheren";
             lblTitle.TextAlign = ContentAlignment.MiddleLeft;
-            // 
+            //
             // pnlTabOpeningTimesHeaders
-            // 
+            //
+            pnlTabOpeningTimesHeaders.BackColor = Color.FromArgb(241, 245, 249);
             pnlTabOpeningTimesHeaders.ColumnCount = 2;
             pnlTabOpeningTimesHeaders.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             pnlTabOpeningTimesHeaders.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 75F));
             pnlTabOpeningTimesHeaders.Controls.Add(lblDayHeader, 0, 0);
             pnlTabOpeningTimesHeaders.Controls.Add(pnlTabTimeHeaders, 1, 0);
             pnlTabOpeningTimesHeaders.Dock = DockStyle.Fill;
+            pnlTabOpeningTimesHeaders.Margin = new Padding(0);
             pnlTabOpeningTimesHeaders.RowCount = 1;
             pnlTabOpeningTimesHeaders.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            // 
+            //
             // lblDayHeader
-            // 
+            //
             lblDayHeader.Dock = DockStyle.Fill;
-            lblDayHeader.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblDayHeader.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblDayHeader.Padding = new Padding(12, 0, 0, 0);
             lblDayHeader.Text = "Dag";
             lblDayHeader.TextAlign = ContentAlignment.MiddleLeft;
-            // 
+            //
             // pnlTabTimeHeaders
-            // 
+            //
             pnlTabTimeHeaders.ColumnCount = 3;
             pnlTabTimeHeaders.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
             pnlTabTimeHeaders.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
@@ -133,64 +126,81 @@
             pnlTabTimeHeaders.Controls.Add(lblCloseHeader, 1, 0);
             pnlTabTimeHeaders.Controls.Add(lblClosedHeader, 2, 0);
             pnlTabTimeHeaders.Dock = DockStyle.Fill;
+            pnlTabTimeHeaders.Margin = new Padding(0);
+            pnlTabTimeHeaders.Padding = new Padding(4, 0, 4, 0);
             pnlTabTimeHeaders.RowCount = 1;
             pnlTabTimeHeaders.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            // 
+            //
             // header labels
-            // 
+            //
             lblOpenHeader.Dock = DockStyle.Fill;
-            lblOpenHeader.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblOpenHeader.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblOpenHeader.Text = "Open vanaf";
-            lblOpenHeader.TextAlign = ContentAlignment.MiddleCenter;
+            lblOpenHeader.TextAlign = ContentAlignment.MiddleLeft;
+            lblOpenHeader.Padding = new Padding(10, 0, 0, 0);
+
             lblCloseHeader.Dock = DockStyle.Fill;
-            lblCloseHeader.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblCloseHeader.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblCloseHeader.Text = "Open tot";
-            lblCloseHeader.TextAlign = ContentAlignment.MiddleCenter;
+            lblCloseHeader.TextAlign = ContentAlignment.MiddleLeft;
+            lblCloseHeader.Padding = new Padding(10, 0, 0, 0);
+
             lblClosedHeader.Dock = DockStyle.Fill;
-            lblClosedHeader.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblClosedHeader.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblClosedHeader.Text = "Gesloten";
             lblClosedHeader.TextAlign = ContentAlignment.MiddleCenter;
-            // 
+            //
             // pnlTabSchedule
-            // 
+            //
+            pnlTabSchedule.BackColor = SystemColors.Window;
+            pnlTabSchedule.CellBorderStyle = TableLayoutPanelCellBorderStyle.Single;
             pnlTabSchedule.ColumnCount = 2;
             pnlTabSchedule.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             pnlTabSchedule.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 75F));
             pnlTabSchedule.Controls.Add(pnlTabDayLabels, 0, 0);
             pnlTabSchedule.Controls.Add(pnlTabOpeningTimes, 1, 0);
             pnlTabSchedule.Dock = DockStyle.Fill;
+            pnlTabSchedule.Margin = new Padding(0);
             pnlTabSchedule.RowCount = 1;
             pnlTabSchedule.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            // 
+            //
             // pnlTabOpeningTimesFooter
-            // 
+            //
             pnlTabOpeningTimesFooter.ColumnCount = 2;
             pnlTabOpeningTimesFooter.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            pnlTabOpeningTimesFooter.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150F));
+            pnlTabOpeningTimesFooter.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 165F));
             pnlTabOpeningTimesFooter.Controls.Add(lblStatus, 0, 0);
             pnlTabOpeningTimesFooter.Controls.Add(btnSaveChanges, 1, 0);
             pnlTabOpeningTimesFooter.Dock = DockStyle.Fill;
+            pnlTabOpeningTimesFooter.Margin = new Padding(0);
             pnlTabOpeningTimesFooter.RowCount = 1;
             pnlTabOpeningTimesFooter.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            // 
+            //
             // lblStatus
-            // 
+            //
             lblStatus.Dock = DockStyle.Fill;
             lblStatus.TextAlign = ContentAlignment.MiddleLeft;
-            // 
+            //
             // pnlTabOpeningTimes
-            // 
+            //
             pnlTabOpeningTimes.ColumnCount = 3;
             pnlTabOpeningTimes.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
             pnlTabOpeningTimes.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
             pnlTabOpeningTimes.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            pnlTabOpeningTimes.Controls.Add(dateTimeMon, 0, 0);
             pnlTabOpeningTimes.Controls.Add(dateTimeTue, 0, 1);
             pnlTabOpeningTimes.Controls.Add(dateTimeWed, 0, 2);
             pnlTabOpeningTimes.Controls.Add(dateTimeThu, 0, 3);
-            pnlTabOpeningTimes.Controls.Add(dateTimeMon, 0, 0);
             pnlTabOpeningTimes.Controls.Add(dateTimeFri, 0, 4);
             pnlTabOpeningTimes.Controls.Add(dateTimeSat, 0, 5);
             pnlTabOpeningTimes.Controls.Add(dateTimeSun, 0, 6);
+            pnlTabOpeningTimes.Controls.Add(dateTimeMonClosed, 1, 0);
+            pnlTabOpeningTimes.Controls.Add(dateTimeTueClosed, 1, 1);
+            pnlTabOpeningTimes.Controls.Add(dateTimeWedClosed, 1, 2);
+            pnlTabOpeningTimes.Controls.Add(dateTimeThuClosed, 1, 3);
+            pnlTabOpeningTimes.Controls.Add(dateTimeFriClosed, 1, 4);
+            pnlTabOpeningTimes.Controls.Add(dateTimeSatClosed, 1, 5);
+            pnlTabOpeningTimes.Controls.Add(dateTimeSunClosed, 1, 6);
             pnlTabOpeningTimes.Controls.Add(chkMonClosed, 2, 0);
             pnlTabOpeningTimes.Controls.Add(chkTueClosed, 2, 1);
             pnlTabOpeningTimes.Controls.Add(chkWedClosed, 2, 2);
@@ -198,355 +208,80 @@
             pnlTabOpeningTimes.Controls.Add(chkFriClosed, 2, 4);
             pnlTabOpeningTimes.Controls.Add(chkSatClosed, 2, 5);
             pnlTabOpeningTimes.Controls.Add(chkSunClosed, 2, 6);
-            pnlTabOpeningTimes.Controls.Add(dateTimeMonClosed, 1, 0);
-            pnlTabOpeningTimes.Controls.Add(dateTimeTueClosed, 1, 1);
-            pnlTabOpeningTimes.Controls.Add(dateTimeWedClosed, 1, 2);
-            pnlTabOpeningTimes.Controls.Add(dateTimeThuClosed, 1, 3);
-            pnlTabOpeningTimes.Controls.Add(dateTimeFriClosed, 1, 4);
-            pnlTabOpeningTimes.Controls.Add(dateTimeSunClosed, 1, 6);
-            pnlTabOpeningTimes.Controls.Add(dateTimeSatClosed, 1, 5);
             pnlTabOpeningTimes.Dock = DockStyle.Fill;
-            pnlTabOpeningTimes.Location = new Point(239, 3);
+            pnlTabOpeningTimes.Margin = new Padding(0);
             pnlTabOpeningTimes.Name = "pnlTabOpeningTimes";
-            pnlTabOpeningTimes.RowCount = 7;
-            pnlTabOpeningTimes.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
-            pnlTabOpeningTimes.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
-            pnlTabOpeningTimes.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
-            pnlTabOpeningTimes.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
-            pnlTabOpeningTimes.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
-            pnlTabOpeningTimes.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
-            pnlTabOpeningTimes.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
             pnlTabOpeningTimes.Padding = new Padding(4, 0, 4, 0);
-            pnlTabOpeningTimes.Size = new Size(703, 363);
+            pnlTabOpeningTimes.RowCount = 7;
+            for (int i = 0; i < 7; i++)
+            {
+                pnlTabOpeningTimes.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
+            }
             pnlTabOpeningTimes.TabIndex = 0;
-            // 
-            // dateTimeTue
-            // 
-            dateTimeTue.Format = DateTimePickerFormat.Time;
-            dateTimeTue.Location = new Point(3, 54);
-            dateTimeTue.Name = "dateTimeTue";
-            dateTimeTue.ShowUpDown = true;
-            dateTimeTue.Size = new Size(250, 27);
-            dateTimeTue.TabIndex = 1;
-            // 
-            // dateTimeWed
-            // 
-            dateTimeWed.Format = DateTimePickerFormat.Time;
-            dateTimeWed.Location = new Point(3, 105);
-            dateTimeWed.Name = "dateTimeWed";
-            dateTimeWed.ShowUpDown = true;
-            dateTimeWed.Size = new Size(250, 27);
-            dateTimeWed.TabIndex = 2;
-            // 
-            // dateTimeThu
-            // 
-            dateTimeThu.Format = DateTimePickerFormat.Time;
-            dateTimeThu.Location = new Point(3, 156);
-            dateTimeThu.Name = "dateTimeThu";
-            dateTimeThu.ShowUpDown = true;
-            dateTimeThu.Size = new Size(250, 27);
-            dateTimeThu.TabIndex = 3;
-            // 
-            // dateTimeMon
-            // 
-            dateTimeMon.Format = DateTimePickerFormat.Time;
-            dateTimeMon.Location = new Point(3, 3);
-            dateTimeMon.Name = "dateTimeMon";
-            dateTimeMon.ShowUpDown = true;
-            dateTimeMon.Size = new Size(250, 27);
-            dateTimeMon.TabIndex = 4;
-            dateTimeMon.Value = new DateTime(2026, 11, 20, 9, 0, 0, 0);
-            // 
-            // dateTimeFri
-            // 
-            dateTimeFri.Format = DateTimePickerFormat.Time;
-            dateTimeFri.Location = new Point(3, 207);
-            dateTimeFri.Name = "dateTimeFri";
-            dateTimeFri.ShowUpDown = true;
-            dateTimeFri.Size = new Size(250, 27);
-            dateTimeFri.TabIndex = 5;
-            // 
-            // dateTimeSat
-            // 
-            dateTimeSat.Format = DateTimePickerFormat.Time;
-            dateTimeSat.Location = new Point(3, 258);
-            dateTimeSat.Name = "dateTimeSat";
-            dateTimeSat.ShowUpDown = true;
-            dateTimeSat.Size = new Size(250, 27);
-            dateTimeSat.TabIndex = 6;
-            // 
-            // dateTimeSun
-            // 
-            dateTimeSun.Format = DateTimePickerFormat.Time;
-            dateTimeSun.Location = new Point(3, 309);
-            dateTimeSun.Name = "dateTimeSun";
-            dateTimeSun.ShowUpDown = true;
-            dateTimeSun.Size = new Size(250, 27);
-            dateTimeSun.TabIndex = 7;
-            // 
-            // chkMonClosed
-            // 
-            chkMonClosed.AutoSize = true;
-            chkMonClosed.Dock = DockStyle.Fill;
-            chkMonClosed.Location = new Point(565, 3);
-            chkMonClosed.Name = "chkMonClosed";
-            chkMonClosed.Size = new Size(135, 45);
-            chkMonClosed.TabIndex = 8;
-            chkMonClosed.Text = "Gesloten";
-            chkMonClosed.TextAlign = ContentAlignment.MiddleCenter;
-            chkMonClosed.UseVisualStyleBackColor = true;
-            chkMonClosed.Click += ChangeEnabledForOpened;
-            // 
-            // chkTueClosed
-            // 
-            chkTueClosed.AutoSize = true;
-            chkTueClosed.Dock = DockStyle.Fill;
-            chkTueClosed.Location = new Point(565, 54);
-            chkTueClosed.Name = "chkTueClosed";
-            chkTueClosed.Size = new Size(135, 45);
-            chkTueClosed.TabIndex = 9;
-            chkTueClosed.Text = "Gesloten";
-            chkTueClosed.TextAlign = ContentAlignment.MiddleCenter;
-            chkTueClosed.UseVisualStyleBackColor = true;
-            chkTueClosed.Click += ChangeEnabledForOpened;
-            // 
-            // chkWedClosed
-            // 
-            chkWedClosed.AutoSize = true;
-            chkWedClosed.Dock = DockStyle.Fill;
-            chkWedClosed.Location = new Point(565, 105);
-            chkWedClosed.Name = "chkWedClosed";
-            chkWedClosed.Size = new Size(135, 45);
-            chkWedClosed.TabIndex = 10;
-            chkWedClosed.Text = "Gesloten";
-            chkWedClosed.TextAlign = ContentAlignment.MiddleCenter;
-            chkWedClosed.UseVisualStyleBackColor = true;
-            chkWedClosed.Click += ChangeEnabledForOpened;
-            // 
-            // chkThuClosed
-            // 
-            chkThuClosed.AutoSize = true;
-            chkThuClosed.Dock = DockStyle.Fill;
-            chkThuClosed.Location = new Point(565, 156);
-            chkThuClosed.Name = "chkThuClosed";
-            chkThuClosed.Size = new Size(135, 45);
-            chkThuClosed.TabIndex = 11;
-            chkThuClosed.Text = "Gesloten";
-            chkThuClosed.TextAlign = ContentAlignment.MiddleCenter;
-            chkThuClosed.UseVisualStyleBackColor = true;
-            chkThuClosed.Click += ChangeEnabledForOpened;
-            // 
-            // chkFriClosed
-            // 
-            chkFriClosed.AutoSize = true;
-            chkFriClosed.Dock = DockStyle.Fill;
-            chkFriClosed.Location = new Point(565, 207);
-            chkFriClosed.Name = "chkFriClosed";
-            chkFriClosed.Size = new Size(135, 45);
-            chkFriClosed.TabIndex = 12;
-            chkFriClosed.Text = "Gesloten";
-            chkFriClosed.TextAlign = ContentAlignment.MiddleCenter;
-            chkFriClosed.UseVisualStyleBackColor = true;
-            chkFriClosed.Click += ChangeEnabledForOpened;
-            // 
-            // chkSatClosed
-            // 
-            chkSatClosed.AutoSize = true;
-            chkSatClosed.Dock = DockStyle.Fill;
-            chkSatClosed.Location = new Point(565, 258);
-            chkSatClosed.Name = "chkSatClosed";
-            chkSatClosed.Size = new Size(135, 45);
-            chkSatClosed.TabIndex = 13;
-            chkSatClosed.Text = "Gesloten";
-            chkSatClosed.TextAlign = ContentAlignment.MiddleCenter;
-            chkSatClosed.UseVisualStyleBackColor = true;
-            chkSatClosed.Click += ChangeEnabledForOpened;
-            // 
-            // chkSunClosed
-            // 
-            chkSunClosed.AutoSize = true;
-            chkSunClosed.Dock = DockStyle.Fill;
-            chkSunClosed.Location = new Point(565, 309);
-            chkSunClosed.Name = "chkSunClosed";
-            chkSunClosed.Size = new Size(135, 51);
-            chkSunClosed.TabIndex = 14;
-            chkSunClosed.Text = "Gesloten";
-            chkSunClosed.TextAlign = ContentAlignment.MiddleCenter;
-            chkSunClosed.UseVisualStyleBackColor = true;
-            chkSunClosed.Click += ChangeEnabledForOpened;
-            // 
-            // dateTimeMonClosed
-            // 
-            dateTimeMonClosed.Format = DateTimePickerFormat.Time;
-            dateTimeMonClosed.Location = new Point(284, 3);
-            dateTimeMonClosed.Name = "dateTimeMonClosed";
-            dateTimeMonClosed.ShowUpDown = true;
-            dateTimeMonClosed.Size = new Size(250, 27);
-            dateTimeMonClosed.TabIndex = 15;
-            // 
-            // dateTimeTueClosed
-            // 
-            dateTimeTueClosed.Format = DateTimePickerFormat.Time;
-            dateTimeTueClosed.Location = new Point(284, 54);
-            dateTimeTueClosed.Name = "dateTimeTueClosed";
-            dateTimeTueClosed.ShowUpDown = true;
-            dateTimeTueClosed.Size = new Size(250, 27);
-            dateTimeTueClosed.TabIndex = 16;
-            // 
-            // dateTimeWedClosed
-            // 
-            dateTimeWedClosed.Format = DateTimePickerFormat.Time;
-            dateTimeWedClosed.Location = new Point(284, 105);
-            dateTimeWedClosed.Name = "dateTimeWedClosed";
-            dateTimeWedClosed.ShowUpDown = true;
-            dateTimeWedClosed.Size = new Size(250, 27);
-            dateTimeWedClosed.TabIndex = 17;
-            // 
-            // dateTimeThuClosed
-            // 
-            dateTimeThuClosed.Format = DateTimePickerFormat.Time;
-            dateTimeThuClosed.Location = new Point(284, 156);
-            dateTimeThuClosed.Name = "dateTimeThuClosed";
-            dateTimeThuClosed.ShowUpDown = true;
-            dateTimeThuClosed.Size = new Size(250, 27);
-            dateTimeThuClosed.TabIndex = 18;
-            // 
-            // dateTimeSatClosed
-            // 
-            dateTimeSatClosed.Format = DateTimePickerFormat.Time;
-            dateTimeSatClosed.Location = new Point(284, 258);
-            dateTimeSatClosed.Name = "dateTimeSatClosed";
-            dateTimeSatClosed.ShowUpDown = true;
-            dateTimeSatClosed.Size = new Size(250, 27);
-            dateTimeSatClosed.TabIndex = 19;
-            // 
-            // dateTimeFriClosed
-            // 
-            dateTimeFriClosed.Format = DateTimePickerFormat.Time;
-            dateTimeFriClosed.Location = new Point(284, 207);
-            dateTimeFriClosed.Name = "dateTimeFriClosed";
-            dateTimeFriClosed.ShowUpDown = true;
-            dateTimeFriClosed.Size = new Size(250, 27);
-            dateTimeFriClosed.TabIndex = 20;
-            // 
-            // dateTimeSunClosed
-            // 
-            dateTimeSunClosed.Format = DateTimePickerFormat.Time;
-            dateTimeSunClosed.Location = new Point(284, 309);
-            dateTimeSunClosed.Name = "dateTimeSunClosed";
-            dateTimeSunClosed.ShowUpDown = true;
-            dateTimeSunClosed.Size = new Size(250, 27);
-            dateTimeSunClosed.TabIndex = 21;
-            // 
+            //
+            // Checkboxes
+            //
+            ConfigureClosedCheckBox(chkMonClosed, "chkMonClosed", 8);
+            ConfigureClosedCheckBox(chkTueClosed, "chkTueClosed", 9);
+            ConfigureClosedCheckBox(chkWedClosed, "chkWedClosed", 10);
+            ConfigureClosedCheckBox(chkThuClosed, "chkThuClosed", 11);
+            ConfigureClosedCheckBox(chkFriClosed, "chkFriClosed", 12);
+            ConfigureClosedCheckBox(chkSatClosed, "chkSatClosed", 13);
+            ConfigureClosedCheckBox(chkSunClosed, "chkSunClosed", 14);
+            //
             // pnlTabDayLabels
-            // 
-            pnlTabDayLabels.ColumnCount = 3;
-            pnlTabDayLabels.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 15F));
-            pnlTabDayLabels.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 70F));
-            pnlTabDayLabels.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 15F));
-            pnlTabDayLabels.Controls.Add(label1, 1, 0);
-            pnlTabDayLabels.Controls.Add(label2, 1, 1);
-            pnlTabDayLabels.Controls.Add(label3, 1, 2);
-            pnlTabDayLabels.Controls.Add(label4, 1, 3);
-            pnlTabDayLabels.Controls.Add(label5, 1, 4);
-            pnlTabDayLabels.Controls.Add(label6, 1, 5);
-            pnlTabDayLabels.Controls.Add(label7, 1, 6);
+            //
+            pnlTabDayLabels.ColumnCount = 1;
+            pnlTabDayLabels.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            pnlTabDayLabels.Controls.Add(label1, 0, 0);
+            pnlTabDayLabels.Controls.Add(label2, 0, 1);
+            pnlTabDayLabels.Controls.Add(label3, 0, 2);
+            pnlTabDayLabels.Controls.Add(label4, 0, 3);
+            pnlTabDayLabels.Controls.Add(label5, 0, 4);
+            pnlTabDayLabels.Controls.Add(label6, 0, 5);
+            pnlTabDayLabels.Controls.Add(label7, 0, 6);
             pnlTabDayLabels.Dock = DockStyle.Fill;
-            pnlTabDayLabels.Location = new Point(3, 3);
+            pnlTabDayLabels.Margin = new Padding(0);
             pnlTabDayLabels.Name = "pnlTabDayLabels";
             pnlTabDayLabels.RowCount = 7;
-            pnlTabDayLabels.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
-            pnlTabDayLabels.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
-            pnlTabDayLabels.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
-            pnlTabDayLabels.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
-            pnlTabDayLabels.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
-            pnlTabDayLabels.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
-            pnlTabDayLabels.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
-            pnlTabDayLabels.Size = new Size(230, 363);
+            for (int i = 0; i < 7; i++)
+            {
+                pnlTabDayLabels.RowStyles.Add(new RowStyle(SizeType.Percent, 14.2857141F));
+            }
             pnlTabDayLabels.TabIndex = 1;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(37, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(72, 20);
-            label1.TabIndex = 0;
-            label1.Text = "Maandag";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(37, 51);
-            label2.Name = "label2";
-            label2.Size = new Size(64, 20);
-            label2.TabIndex = 1;
-            label2.Text = "Dinsdag";
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(37, 102);
-            label3.Name = "label3";
-            label3.Size = new Size(79, 20);
-            label3.TabIndex = 2;
-            label3.Text = "Woensdag";
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(37, 153);
-            label4.Name = "label4";
-            label4.Size = new Size(85, 20);
-            label4.TabIndex = 3;
-            label4.Text = "Donderdag";
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(37, 204);
-            label5.Name = "label5";
-            label5.Size = new Size(56, 20);
-            label5.TabIndex = 4;
-            label5.Text = "Vrijdag";
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Location = new Point(37, 255);
-            label6.Name = "label6";
-            label6.Size = new Size(70, 20);
-            label6.TabIndex = 5;
-            label6.Text = "Zaterdag";
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Location = new Point(37, 306);
-            label7.Name = "label7";
-            label7.Size = new Size(61, 20);
-            label7.TabIndex = 6;
-            label7.Text = "Zondag";
-            // 
+            //
+            // Day labels
+            //
+            ConfigureDayLabel(label1, "label1", "Maandag", 0);
+            ConfigureDayLabel(label2, "label2", "Dinsdag", 1);
+            ConfigureDayLabel(label3, "label3", "Woensdag", 2);
+            ConfigureDayLabel(label4, "label4", "Donderdag", 3);
+            ConfigureDayLabel(label5, "label5", "Vrijdag", 4);
+            ConfigureDayLabel(label6, "label6", "Zaterdag", 5);
+            ConfigureDayLabel(label7, "label7", "Zondag", 6);
+            //
             // btnSaveChanges
-            // 
-            btnSaveChanges.Location = new Point(239, 372);
+            //
+            btnSaveChanges.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            btnSaveChanges.Height = 36;
             btnSaveChanges.Name = "btnSaveChanges";
-            btnSaveChanges.Size = new Size(94, 29);
             btnSaveChanges.TabIndex = 2;
             btnSaveChanges.Text = "Opslaan";
-            btnSaveChanges.Dock = DockStyle.Fill;
-            btnSaveChanges.UseVisualStyleBackColor = true;
+            btnSaveChanges.BackColor = Color.FromArgb(37, 99, 235);
+            btnSaveChanges.ForeColor = Color.White;
+            btnSaveChanges.FlatStyle = FlatStyle.Flat;
+            btnSaveChanges.FlatAppearance.BorderSize = 0;
+            btnSaveChanges.UseVisualStyleBackColor = false;
             btnSaveChanges.Click += btnSaveChanges_Click;
-            // 
+            //
             // userCtrlAdminOpeningTimes
-            // 
+            //
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.ControlLight;
+            BackColor = SystemColors.ControlLightLight;
             Controls.Add(pnlTabOpeningTimesLayout);
             Name = "userCtrlAdminOpeningTimes";
-            Size = new Size(1182, 493);
+            Size = new Size(1182, 560);
             pnlTabOpeningTimesLayout.ResumeLayout(false);
             pnlTabOpeningTimesHeaders.ResumeLayout(false);
             pnlTabSchedule.ResumeLayout(false);
@@ -557,6 +292,29 @@
             pnlTabDayLabels.ResumeLayout(false);
             pnlTabDayLabels.PerformLayout();
             ResumeLayout(false);
+        }
+
+        private void ConfigureClosedCheckBox(CheckBox checkBox, string name, int tabIndex)
+        {
+            checkBox.AutoSize = true;
+            checkBox.Anchor = AnchorStyles.None;
+            checkBox.Name = name;
+            checkBox.TabIndex = tabIndex;
+            checkBox.Text = "Gesloten";
+            checkBox.UseVisualStyleBackColor = true;
+            checkBox.Click += ChangeEnabledForOpened;
+        }
+
+        private static void ConfigureDayLabel(Label label, string name, string text, int tabIndex)
+        {
+            label.AutoSize = false;
+            label.Dock = DockStyle.Fill;
+            label.Padding = new Padding(12, 0, 0, 0);
+            label.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            label.Name = name;
+            label.TabIndex = tabIndex;
+            label.Text = text;
+            label.TextAlign = ContentAlignment.MiddleLeft;
         }
 
         #endregion
