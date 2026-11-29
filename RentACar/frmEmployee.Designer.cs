@@ -268,6 +268,7 @@
             dgvCars.AllowUserToDeleteRows = false;
             dgvCars.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvCars.BackgroundColor = SystemColors.Window;
+            dgvCars.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvCars.ColumnHeadersHeight = 29;
             dgvCars.Dock = DockStyle.Fill;
             dgvCars.Location = new Point(3, 93);

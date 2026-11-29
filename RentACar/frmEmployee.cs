@@ -16,6 +16,7 @@ namespace RentACar
         private readonly User _user;
         private readonly Passwords _passwords = new();
         private frmEmployeeCustomers? _customersControl;
+        private frmEmployeeDayOverview? _dayOverviewControl;
         internal frmEmployee(User user)
         {
             InitializeComponent();
@@ -283,6 +284,11 @@ namespace RentACar
                 _customersControl.Visible = false;
             }
 
+            if (_dayOverviewControl != null)
+            {
+                _dayOverviewControl.Visible = false;
+            }
+
             pnlTabTopBarEmployee.Visible = true;
             dgvCars.Visible = true;
             dgvCars.BringToFront();
@@ -310,11 +316,27 @@ namespace RentACar
 
         private void btnDayOverview_Click(object sender, EventArgs e)
         {
-            MessageBox.Show(
-                "Het dagoverzicht wordt later toegevoegd.",
-                "Nog niet beschikbaar",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            pnlTabTopBarEmployee.Visible = false;
+            dgvCars.Visible = false;
+
+            if (_customersControl != null)
+            {
+                _customersControl.Visible = false;
+            }
+
+            if (_dayOverviewControl == null)
+            {
+                _dayOverviewControl = new frmEmployeeDayOverview
+                {
+                    Dock = DockStyle.Fill,
+                    Margin = new Padding(0)
+                };
+
+                pnlEmployeeContent.Controls.Add(_dayOverviewControl, 0, 1);
+            }
+
+            _dayOverviewControl.Visible = true;
+            _dayOverviewControl.BringToFront();
         }
 
         private void btnOpeningHours_Click(object sender, EventArgs e)
