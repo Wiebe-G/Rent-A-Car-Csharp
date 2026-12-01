@@ -18,13 +18,13 @@ namespace RentACar
             _canEdit = canEdit;
             _dayControls =
             [
-                ("maandag", dateTimeMon, dateTimeMonClosed, chkMonClosed),
-                ("dinsdag", dateTimeTue, dateTimeTueClosed, chkTueClosed),
-                ("woensdag", dateTimeWed, dateTimeWedClosed, chkWedClosed),
-                ("donderdag", dateTimeThu, dateTimeThuClosed, chkThuClosed),
-                ("vrijdag", dateTimeFri, dateTimeFriClosed, chkFriClosed),
-                ("zaterdag", dateTimeSat, dateTimeSatClosed, chkSatClosed),
-                ("zondag", dateTimeSun, dateTimeSunClosed, chkSunClosed)
+                ("mon", dateTimeMon, dateTimeMonClosed, chkMonClosed),
+                ("tue", dateTimeTue, dateTimeTueClosed, chkTueClosed),
+                ("wed", dateTimeWed, dateTimeWedClosed, chkWedClosed),
+                ("thu", dateTimeThu, dateTimeThuClosed, chkThuClosed),
+                ("fri", dateTimeFri, dateTimeFriClosed, chkFriClosed),
+                ("sat", dateTimeSat, dateTimeSatClosed, chkSatClosed),
+                ("sun", dateTimeSun, dateTimeSunClosed, chkSunClosed)
             ];
 
             foreach (var day in _dayControls)
