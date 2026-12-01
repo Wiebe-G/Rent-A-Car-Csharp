@@ -41,9 +41,9 @@ namespace RentACar
             pnlMain.ColumnCount = 1;
             pnlMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             pnlMain.RowCount = 3;
-            pnlMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
+            pnlMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 60F));
             pnlMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            pnlMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 52F));
+            pnlMain.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
             pnlMain.Dock = DockStyle.Fill;
             pnlMain.Padding = new Padding(0);
             pnlMain.Controls.Add(pnlTop, 0, 0);
@@ -53,12 +53,12 @@ namespace RentACar
             // pnlTop
             pnlTop.ColumnCount = 7;
             pnlTop.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            pnlTop.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 52F));
-            pnlTop.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 165F));
-            pnlTop.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 56F));
-            pnlTop.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 145F));
-            pnlTop.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 105F));
-            pnlTop.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 120F));
+            pnlTop.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 60F));
+            pnlTop.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 190F));
+            pnlTop.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 70F));
+            pnlTop.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150F));
+            pnlTop.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
+            pnlTop.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130F));
             pnlTop.RowCount = 1;
             pnlTop.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             pnlTop.Dock = DockStyle.Fill;
@@ -74,14 +74,23 @@ namespace RentACar
             lblTitle.Text = "Dagoverzicht";
             lblTitle.Dock = DockStyle.Fill;
             lblTitle.TextAlign = ContentAlignment.MiddleLeft;
-            lblTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblTitle.ForeColor = Color.FromArgb(33, 37, 41);
+            lblTitle.BackColor = Color.Transparent;
 
             lblFilter.Text = "Filter:";
             lblFilter.Anchor = AnchorStyles.Left;
             lblFilter.AutoSize = true;
+            lblFilter.Font = new Font("Segoe UI", 10.5F);
+            lblFilter.ForeColor = Color.FromArgb(73, 80, 87);
+            lblFilter.BackColor = Color.Transparent;
 
             cmbActionFilter.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             cmbActionFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbActionFilter.FlatStyle = FlatStyle.Flat;
+            cmbActionFilter.BackColor = Color.White;
+            cmbActionFilter.ForeColor = Color.FromArgb(33, 37, 41);
+            cmbActionFilter.Font = new Font("Segoe UI", 10.5F);
             cmbActionFilter.Margin = new Padding(3, 0, 12, 0);
             cmbActionFilter.Items.AddRange(new object[]
             {
@@ -94,49 +103,47 @@ namespace RentACar
             lblDate.Text = "Datum:";
             lblDate.Anchor = AnchorStyles.Left;
             lblDate.AutoSize = true;
+            lblDate.Font = new Font("Segoe UI", 10.5F);
+            lblDate.ForeColor = Color.FromArgb(73, 80, 87);
+            lblDate.BackColor = Color.Transparent;
 
             dtpOverviewDate.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             dtpOverviewDate.Margin = new Padding(3, 0, 10, 0);
+            dtpOverviewDate.Font = new Font("Segoe UI", 10.5F);
             dtpOverviewDate.Format = DateTimePickerFormat.Custom;
             dtpOverviewDate.CustomFormat = "dd-MM-yyyy";
             dtpOverviewDate.ValueChanged += dtpOverviewDate_ValueChanged;
 
             btnToday.Text = "Vandaag";
             btnToday.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            btnToday.Height = 36;
+            btnToday.Height = 38;
             btnToday.Margin = new Padding(4, 0, 4, 0);
+            StyleButton(btnToday, Color.FromArgb(108, 117, 125));
             btnToday.Click += btnToday_Click;
 
             btnRefreshOverview.Text = "Vernieuwen";
             btnRefreshOverview.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            btnRefreshOverview.Height = 36;
+            btnRefreshOverview.Height = 38;
             btnRefreshOverview.Margin = new Padding(4, 0, 0, 0);
+            StyleButton(btnRefreshOverview, Color.FromArgb(0, 120, 212));
             btnRefreshOverview.Click += btnRefreshOverview_Click;
 
             // dgvDayOverview
             dgvDayOverview.AllowUserToAddRows = false;
             dgvDayOverview.AllowUserToDeleteRows = false;
-            dgvDayOverview.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 250, 252);
-            dgvDayOverview.BackgroundColor = SystemColors.Window;
-            dgvDayOverview.BorderStyle = BorderStyle.FixedSingle;
-            dgvDayOverview.GridColor = Color.FromArgb(226, 232, 240);
             dgvDayOverview.ReadOnly = true;
             dgvDayOverview.MultiSelect = false;
-            dgvDayOverview.RowHeadersVisible = false;
-            dgvDayOverview.ColumnHeadersHeight = 38;
-            dgvDayOverview.ColumnHeadersHeightSizeMode =
-                DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvDayOverview.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvDayOverview.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvDayOverview.Dock = DockStyle.Fill;
             dgvDayOverview.Margin = new Padding(0, 0, 0, 8);
-            dgvDayOverview.RowTemplate.Height = 34;
+            StyleGrid(dgvDayOverview);
 
             // pnlBottom
             pnlBottom.ColumnCount = 3;
             pnlBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            pnlBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 195F));
-            pnlBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 210F));
+            pnlBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 215F));
+            pnlBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 235F));
             pnlBottom.RowCount = 1;
             pnlBottom.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             pnlBottom.Dock = DockStyle.Fill;
@@ -148,31 +155,26 @@ namespace RentACar
             lblOverviewStatus.Dock = DockStyle.Fill;
             lblOverviewStatus.TextAlign = ContentAlignment.MiddleLeft;
             lblOverviewStatus.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            lblOverviewStatus.ForeColor = Color.FromArgb(108, 117, 125);
+            lblOverviewStatus.BackColor = Color.Transparent;
 
             btnMarkPickedUp.Text = "Markeer als opgehaald";
             btnMarkPickedUp.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            btnMarkPickedUp.Height = 36;
+            btnMarkPickedUp.Height = 38;
             btnMarkPickedUp.Margin = new Padding(6, 0, 6, 0);
-            btnMarkPickedUp.BackColor = Color.FromArgb(37, 99, 235);
-            btnMarkPickedUp.ForeColor = Color.White;
-            btnMarkPickedUp.FlatStyle = FlatStyle.Flat;
-            btnMarkPickedUp.FlatAppearance.BorderSize = 0;
-            btnMarkPickedUp.UseVisualStyleBackColor = false;
+            StyleButton(btnMarkPickedUp, Color.FromArgb(0, 120, 212));
             btnMarkPickedUp.Click += btnMarkPickedUp_Click;
 
             btnMarkReturned.Text = "Markeer als teruggebracht";
             btnMarkReturned.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            btnMarkReturned.Height = 36;
+            btnMarkReturned.Height = 38;
             btnMarkReturned.Margin = new Padding(6, 0, 0, 0);
-            btnMarkReturned.BackColor = Color.FromArgb(22, 163, 74);
-            btnMarkReturned.ForeColor = Color.White;
-            btnMarkReturned.FlatStyle = FlatStyle.Flat;
-            btnMarkReturned.FlatAppearance.BorderSize = 0;
-            btnMarkReturned.UseVisualStyleBackColor = false;
+            StyleButton(btnMarkReturned, Color.FromArgb(25, 135, 84));
             btnMarkReturned.Click += btnMarkReturned_Click;
 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(244, 245, 247);
             Size = new Size(1200, 760);
             Controls.Add(pnlMain);
             Load += frmEmployeeDayOverview_Load;
@@ -183,6 +185,49 @@ namespace RentACar
             pnlBottom.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvDayOverview).EndInit();
             ResumeLayout(false);
+        }
+
+        private static void StyleButton(Button button, Color color)
+        {
+            button.BackColor = color;
+            button.ForeColor = Color.White;
+            button.FlatStyle = FlatStyle.Flat;
+            button.FlatAppearance.BorderSize = 0;
+            button.FlatAppearance.MouseOverBackColor = ControlPaint.Light(color, 0.2F);
+            button.Font = new Font("Segoe UI", 10.5F);
+            button.Cursor = Cursors.Hand;
+            button.UseVisualStyleBackColor = false;
+        }
+
+        private static void StyleGrid(DataGridView grid)
+        {
+            grid.BackgroundColor = Color.White;
+            grid.BorderStyle = BorderStyle.None;
+            grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            grid.GridColor = Color.FromArgb(230, 232, 236);
+            grid.EnableHeadersVisualStyles = false;
+            grid.RowHeadersVisible = false;
+            grid.AllowUserToResizeRows = false;
+            grid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            grid.ColumnHeadersHeight = 44;
+            grid.RowTemplate.Height = 40;
+            grid.Font = new Font("Segoe UI", 10.5F);
+
+            grid.ColumnHeadersDefaultCellStyle.BackColor = Color.White;
+            grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(73, 80, 87);
+            grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            grid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.White;
+            grid.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(73, 80, 87);
+            grid.ColumnHeadersDefaultCellStyle.Padding = new Padding(8, 0, 8, 0);
+
+            grid.DefaultCellStyle.BackColor = Color.White;
+            grid.DefaultCellStyle.ForeColor = Color.FromArgb(33, 37, 41);
+            grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(222, 237, 252);
+            grid.DefaultCellStyle.SelectionForeColor = Color.FromArgb(33, 37, 41);
+            grid.DefaultCellStyle.Padding = new Padding(8, 0, 8, 0);
+
+            grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(250, 251, 252);
         }
 
         private TableLayoutPanel pnlMain;
