@@ -63,6 +63,7 @@
             pnlTabTopBarMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
             pnlTabTopBarMain.Controls.Add(btnOpenProfileForm, 2, 0);
             pnlTabTopBarMain.Controls.Add(btnOpenEmployeePanel, 0, 0);
+            pnlTabTopBarMain.Controls.Add(btnOpenOpeningHours, 1, 0);
             pnlTabTopBarMain.Dock = DockStyle.Fill;
             pnlTabTopBarMain.Location = new Point(0, 0);
             pnlTabTopBarMain.Margin = new Padding(0);

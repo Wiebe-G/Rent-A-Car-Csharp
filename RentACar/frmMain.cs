@@ -15,6 +15,7 @@ namespace RentACar
     {
         User _user;
         Passwords passwords = new();
+        private userCtrlAdminOpeningTimes? _openingTimesControl;
         internal frmMain(User user)
         {
             InitializeComponent();
@@ -62,6 +63,12 @@ namespace RentACar
 
         private void btnOpenProfileForm_Click(object sender, EventArgs e)
         {
+            if (_openingTimesControl != null)
+            {
+                _openingTimesControl.Visible = false;
+                btnOpenOpeningHours.Text = "Openingstijden";
+            }
+
             frmUserProfile user = new(_user);
             this.Hide();
             user.Show();
