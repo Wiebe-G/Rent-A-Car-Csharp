@@ -33,7 +33,8 @@
             btnOpenAdminPanel = new Button();
             btnBack = new Button();
             btnLogout = new Button();
-            pnlEmployeeContent = new TableLayoutPanel();
+            pnlEmployeeContent = new Panel();
+            pnlFleetView = new TableLayoutPanel();
             pnlTabTopBarEmployee = new TableLayoutPanel();
             lblSearch = new Label();
             txtSearch = new TextBox();
@@ -47,6 +48,7 @@
             pnlTabLayoutEmployeeForm.SuspendLayout();
             pnlEmployeeSidebar.SuspendLayout();
             pnlEmployeeContent.SuspendLayout();
+            pnlFleetView.SuspendLayout();
             pnlTabTopBarEmployee.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvCars).BeginInit();
             SuspendLayout();
@@ -130,23 +132,32 @@
             btnLogout.FlatAppearance.MouseOverBackColor = Color.FromArgb(220, 70, 80);
             btnLogout.ForeColor = Color.White;
             //
-            // pnlEmployeeContent
+            // pnlEmployeeContent (gewone Panel zodat meerdere views nooit botsen)
             //
-            pnlEmployeeContent.BackColor = Color.Transparent;
-            pnlEmployeeContent.ColumnCount = 1;
-            pnlEmployeeContent.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            pnlEmployeeContent.Controls.Add(pnlTabTopBarEmployee, 0, 0);
-            pnlEmployeeContent.Controls.Add(dgvCars, 0, 1);
+            pnlEmployeeContent.BackColor = Color.FromArgb(244, 245, 247);
+            pnlEmployeeContent.Controls.Add(pnlFleetView);
             pnlEmployeeContent.Dock = DockStyle.Fill;
             pnlEmployeeContent.Location = new Point(235, 0);
             pnlEmployeeContent.Margin = new Padding(0);
             pnlEmployeeContent.Name = "pnlEmployeeContent";
             pnlEmployeeContent.Padding = new Padding(20);
-            pnlEmployeeContent.RowCount = 2;
-            pnlEmployeeContent.RowStyles.Add(new RowStyle(SizeType.Absolute, 68F));
-            pnlEmployeeContent.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             pnlEmployeeContent.Size = new Size(1205, 820);
             pnlEmployeeContent.TabIndex = 1;
+            //
+            // pnlFleetView
+            //
+            pnlFleetView.BackColor = Color.Transparent;
+            pnlFleetView.ColumnCount = 1;
+            pnlFleetView.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            pnlFleetView.Controls.Add(pnlTabTopBarEmployee, 0, 0);
+            pnlFleetView.Controls.Add(dgvCars, 0, 1);
+            pnlFleetView.Dock = DockStyle.Fill;
+            pnlFleetView.Margin = new Padding(0);
+            pnlFleetView.Name = "pnlFleetView";
+            pnlFleetView.RowCount = 2;
+            pnlFleetView.RowStyles.Add(new RowStyle(SizeType.Absolute, 68F));
+            pnlFleetView.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            pnlFleetView.TabIndex = 0;
             //
             // pnlTabTopBarEmployee
             //
@@ -311,6 +322,7 @@
             ClientSize = new Size(1440, 820);
             MinimumSize = new Size(1180, 680);
             Controls.Add(pnlTabLayoutEmployeeForm);
+            DoubleBuffered = true;
             Name = "frmEmployee";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Medewerkerspaneel";
@@ -318,6 +330,7 @@
             pnlTabLayoutEmployeeForm.ResumeLayout(false);
             pnlEmployeeSidebar.ResumeLayout(false);
             pnlEmployeeContent.ResumeLayout(false);
+            pnlFleetView.ResumeLayout(false);
             pnlTabTopBarEmployee.ResumeLayout(false);
             pnlTabTopBarEmployee.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvCars).EndInit();
@@ -379,7 +392,8 @@
 
         private TableLayoutPanel pnlTabLayoutEmployeeForm;
         private TableLayoutPanel pnlEmployeeSidebar;
-        private TableLayoutPanel pnlEmployeeContent;
+        private Panel pnlEmployeeContent;
+        private TableLayoutPanel pnlFleetView;
         private TableLayoutPanel pnlTabTopBarEmployee;
 
         private Label lblEmployeeHeader;

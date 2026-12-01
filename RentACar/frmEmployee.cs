@@ -7,6 +7,7 @@ namespace RentACar
     {
         private readonly User _user;
         private readonly Passwords _passwords = new();
+        private bool _isLoaded;
         private frmEmployeeCustomers? _customersControl;
         private frmEmployeeDayOverview? _dayOverviewControl;
         private frmEmployeeCreateReservation? _reservationsControl;
@@ -41,7 +42,11 @@ namespace RentACar
             cmbStatusFilter.SelectedIndex = 0;
             SetActiveNavButton(btnFleet);
 
-            Load += (_, _) => LoadCars();
+            Load += (_, _) =>
+            {
+                _isLoaded = true;
+                LoadCars();
+            };
         }
 
         private void SetActiveNavButton(Button activeButton)
@@ -74,35 +79,25 @@ namespace RentACar
             }
         }
 
-        private void HideAllViews()
+        private void ShowView(Control viewToShow, Button activeButton)
         {
-            pnlTabTopBarEmployee.Visible = false;
-            dgvCars.Visible = false;
-
-            if (_customersControl != null)
+            pnlEmployeeContent.SuspendLayout();
+            foreach (Control child in pnlEmployeeContent.Controls)
             {
-                _customersControl.Visible = false;
+                child.Visible = child == viewToShow;
             }
 
-            if (_dayOverviewControl != null)
+            if (!pnlEmployeeContent.Controls.Contains(viewToShow))
             {
-                _dayOverviewControl.Visible = false;
+                viewToShow.Dock = DockStyle.Fill;
+                viewToShow.Margin = new Padding(0);
+                pnlEmployeeContent.Controls.Add(viewToShow);
             }
 
-            if (_reservationsControl != null)
-            {
-                _reservationsControl.Visible = false;
-            }
-
-            if (_scheduleControl != null)
-            {
-                _scheduleControl.Visible = false;
-            }
-
-            if (_openingTimesControl != null)
-            {
-                _openingTimesControl.Visible = false;
-            }
+            viewToShow.Visible = true;
+            viewToShow.BringToFront();
+            SetActiveNavButton(activeButton);
+            pnlEmployeeContent.ResumeLayout(true);
         }
 
         private void LoadCars()
@@ -210,11 +205,13 @@ namespace RentACar
 
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
+            if (!_isLoaded) return;
             LoadCars();
         }
 
         private void cmbStatusFilter_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (!_isLoaded) return;
             LoadCars();
         }
 
@@ -492,130 +489,62 @@ namespace RentACar
 
         private void btnFleet_Click(object sender, EventArgs e)
         {
-            HideAllViews();
-            SetActiveNavButton(btnFleet);
-
-            pnlTabTopBarEmployee.Visible = true;
-            dgvCars.Visible = true;
-            dgvCars.BringToFront();
+            ShowView(pnlFleetView, btnFleet);
             LoadCars();
         }
 
         private void btnCustomers_Click(object sender, EventArgs e)
         {
-            HideAllViews();
-            SetActiveNavButton(btnCustomers);
-
-            if (_customersControl == null)
-            {
-                _customersControl = new frmEmployeeCustomers
-                {
-                    Dock = DockStyle.Fill,
-                    Margin = new Padding(0)
-                };
-
-                pnlEmployeeContent.Controls.Add(_customersControl, 0, 0);
-                pnlEmployeeContent.SetRowSpan(_customersControl, 2);
-            }
-
-            _customersControl.Visible = true;
-            _customersControl.BringToFront();
+            _customersControl ??= new frmEmployeeCustomers();
+            ShowView(_customersControl, btnCustomers);
         }
 
         private void btnDayOverview_Click(object sender, EventArgs e)
         {
-            HideAllViews();
-            SetActiveNavButton(btnDayOverview);
-
             if (_dayOverviewControl == null)
             {
-                _dayOverviewControl = new frmEmployeeDayOverview
-                {
-                    Dock = DockStyle.Fill,
-                    Margin = new Padding(0)
-                };
-
-                pnlEmployeeContent.Controls.Add(_dayOverviewControl, 0, 0);
-                pnlEmployeeContent.SetRowSpan(_dayOverviewControl, 2);
+                _dayOverviewControl = new frmEmployeeDayOverview();
             }
             else
             {
                 _dayOverviewControl.RefreshOverview();
             }
 
-            _dayOverviewControl.Visible = true;
-            _dayOverviewControl.BringToFront();
+            ShowView(_dayOverviewControl, btnDayOverview);
         }
 
         private void btnReservations_Click(object sender, EventArgs e)
         {
-            HideAllViews();
-            SetActiveNavButton(btnReservations);
-
             if (_reservationsControl == null)
             {
-                _reservationsControl = new frmEmployeeCreateReservation(_user)
-                {
-                    Dock = DockStyle.Fill,
-                    Margin = new Padding(0)
-                };
-
-                pnlEmployeeContent.Controls.Add(_reservationsControl, 0, 0);
-                pnlEmployeeContent.SetRowSpan(_reservationsControl, 2);
+                _reservationsControl = new frmEmployeeCreateReservation(_user);
             }
             else
             {
                 _reservationsControl.RefreshData();
             }
 
-            _reservationsControl.Visible = true;
-            _reservationsControl.BringToFront();
+            ShowView(_reservationsControl, btnReservations);
         }
 
         private void btnSchedule_Click(object sender, EventArgs e)
         {
-            HideAllViews();
-            SetActiveNavButton(btnSchedule);
-
             if (_scheduleControl == null)
             {
-                _scheduleControl = new frmEmployeeSchedule(_user)
-                {
-                    Dock = DockStyle.Fill,
-                    Margin = new Padding(0)
-                };
-
-                pnlEmployeeContent.Controls.Add(_scheduleControl, 0, 0);
-                pnlEmployeeContent.SetRowSpan(_scheduleControl, 2);
+                _scheduleControl = new frmEmployeeSchedule(_user);
             }
             else
             {
                 _scheduleControl.RefreshSchedule();
             }
 
-            _scheduleControl.Visible = true;
-            _scheduleControl.BringToFront();
+            ShowView(_scheduleControl, btnSchedule);
         }
 
         private void btnOpeningHours_Click(object sender, EventArgs e)
         {
-            HideAllViews();
-            SetActiveNavButton(btnOpeningHours);
-
-            if (_openingTimesControl == null)
-            {
-                _openingTimesControl = new userCtrlAdminOpeningTimes(canEdit: false)
-                {
-                    Dock = DockStyle.Fill,
-                    Margin = new Padding(0)
-                };
-
-                pnlEmployeeContent.Controls.Add(_openingTimesControl, 0, 0);
-                pnlEmployeeContent.SetRowSpan(_openingTimesControl, 2);
-            }
-
-            _openingTimesControl.Visible = true;
-            _openingTimesControl.BringToFront();
+            _openingTimesControl ??= new userCtrlAdminOpeningTimes(canEdit: false);
+            ShowView(_openingTimesControl, btnOpeningHours);
         }
     }
 }

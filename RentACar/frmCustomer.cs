@@ -210,14 +210,19 @@ namespace RentACar
                     @"SELECT c.id AS Id, c.merk AS Merk, c.model AS Model, c.kenteken AS Kenteken,
                              c.type AS Type, c.dagprijs AS Dagprijs,
                              CASE
-                                 WHEN c.Status = 'Onderhoud' THEN 'Onderhoud'
+                                 WHEN LOWER(c.status) = 'buiten gebruik' THEN 'Buiten gebruik'
+                                 WHEN LOWER(c.status) = 'onderhoud' THEN 'Onderhoud'
                                  WHEN EXISTS (SELECT 1 FROM reservering_car rc
                                               JOIN reservering r ON r.id = rc.reservering_id
-                                              WHERE rc.car_id = c.id AND r.startdate < @eind AND r.enddate > @start)
+                                              WHERE rc.car_id = c.id
+                                                AND r.status <> 'geannuleerd'
+                                                AND r.startdate < @eind
+                                                AND r.enddate > @start)
                                      THEN 'Nee'
                                  ELSE 'Ja'
                              END AS Beschikbaar
                       FROM car c
+                      WHERE c.deleted_at IS NULL
                       ORDER BY c.merk, c.model",
                     ("@start", start), ("@eind", end));
             }
@@ -233,7 +238,7 @@ namespace RentACar
                 using MySqlTransaction tx = conn.BeginTransaction();
 
                 object? dagprijsValue = Scalar(conn, tx,
-                    "SELECT dagprijs FROM car WHERE id = @car AND Status <> 'Onderhoud' FOR UPDATE",
+                    "SELECT dagprijs FROM car WHERE id = @car AND deleted_at IS NULL AND LOWER(status) NOT IN ('onderhoud', 'buiten gebruik') FOR UPDATE",
                     ("@car", carId));
                 if (dagprijsValue == null)
                 {
@@ -244,7 +249,10 @@ namespace RentACar
                 long overlap = Convert.ToInt64(Scalar(conn, tx,
                     @"SELECT COUNT(*) FROM reservering_car rc
                       JOIN reservering r ON r.id = rc.reservering_id
-                      WHERE rc.car_id = @car AND r.startdate < @eind AND r.enddate > @start",
+                      WHERE rc.car_id = @car
+                        AND r.status <> 'geannuleerd'
+                        AND r.startdate < @eind
+                        AND r.enddate > @start",
                     ("@car", carId), ("@start", start), ("@eind", end)));
                 if (overlap > 0)
                 {
@@ -795,7 +803,7 @@ namespace RentACar
                     "Betaald" or "Lopend" or "Ja" => Color.FromArgb(25, 135, 84),
                     "Open" => Color.FromArgb(214, 118, 0),
                     "Gepland" => AccentColor,
-                    "Nee" => DangerColor,
+                    "Nee" or "Buiten gebruik" => DangerColor,
                     "Afgelopen" or "Onderhoud" => MutedText,
                     _ => null
                 };
