@@ -32,6 +32,7 @@
             pnlTabTopBarMain = new TableLayoutPanel();
             btnOpenProfileForm = new Button();
             btnOpenEmployeePanel = new Button();
+            btnOpenOpeningHours = new Button();
             pnlCustomer = new Panel();
             pnlTabLayoutMainForm.SuspendLayout();
             pnlTabTopBarMain.SuspendLayout();
@@ -110,6 +111,23 @@
             btnOpenEmployeePanel.UseVisualStyleBackColor = false;
             btnOpenEmployeePanel.Click += btnOpenEmployeePanel_Click;
             // 
+            // btnOpenOpeningHours
+            // 
+            btnOpenOpeningHours.Anchor = AnchorStyles.None;
+            btnOpenOpeningHours.BackColor = Color.FromArgb(73, 80, 87);
+            btnOpenOpeningHours.Cursor = Cursors.Hand;
+            btnOpenOpeningHours.FlatAppearance.BorderSize = 0;
+            btnOpenOpeningHours.FlatAppearance.MouseOverBackColor = Color.FromArgb(95, 103, 111);
+            btnOpenOpeningHours.FlatStyle = FlatStyle.Flat;
+            btnOpenOpeningHours.Font = new Font("Segoe UI", 10.5F);
+            btnOpenOpeningHours.ForeColor = Color.White;
+            btnOpenOpeningHours.Name = "btnOpenOpeningHours";
+            btnOpenOpeningHours.Size = new Size(190, 38);
+            btnOpenOpeningHours.TabIndex = 2;
+            btnOpenOpeningHours.Text = "Openingstijden";
+            btnOpenOpeningHours.UseVisualStyleBackColor = false;
+            btnOpenOpeningHours.Click += btnOpenOpeningHours_Click;
+            // 
             // pnlCustomer
             // 
             pnlCustomer.BackColor = Color.FromArgb(244, 245, 247);
@@ -140,6 +158,7 @@
         private TableLayoutPanel pnlTabTopBarMain;
         private Button btnOpenProfileForm;
         private Button btnOpenEmployeePanel;
+        private Button btnOpenOpeningHours;
         private Panel pnlCustomer;
     }
 }

@@ -61,14 +61,15 @@ namespace RentACar
             {
                 bool isActive = button == activeButton;
                 button.BackColor = isActive
-                    ? Color.FromArgb(37, 99, 235)
-                    : Color.White;
-                button.ForeColor = isActive
-                    ? Color.White
-                    : Color.FromArgb(30, 41, 59);
+                    ? Color.FromArgb(0, 120, 212)
+                    : Color.FromArgb(45, 45, 48);
+                button.FlatAppearance.MouseOverBackColor = isActive
+                    ? Color.FromArgb(43, 138, 222)
+                    : Color.FromArgb(63, 63, 70);
+                button.ForeColor = Color.White;
                 button.Font = new Font(
                     "Segoe UI",
-                    9.5F,
+                    10F,
                     isActive ? FontStyle.Bold : FontStyle.Regular);
             }
         }

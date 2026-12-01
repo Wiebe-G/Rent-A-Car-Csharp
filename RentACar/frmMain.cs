@@ -74,6 +74,31 @@ namespace RentACar
             user.Show();
         }
 
+        private void btnOpenOpeningHours_Click(object sender, EventArgs e)
+        {
+            if (_openingTimesControl == null)
+            {
+                _openingTimesControl = new userCtrlAdminOpeningTimes(canEdit: false)
+                {
+                    Dock = DockStyle.Fill,
+                    Margin = new Padding(0),
+                    Visible = false
+                };
+
+                pnlCustomer.Controls.Add(_openingTimesControl);
+            }
+
+            _openingTimesControl.Visible = !_openingTimesControl.Visible;
+            if (_openingTimesControl.Visible)
+            {
+                _openingTimesControl.BringToFront();
+            }
+
+            btnOpenOpeningHours.Text = _openingTimesControl.Visible
+                ? "Terug"
+                : "Openingstijden";
+        }
+
         private void ShowCustomerForm()
         {
             frmCustomer customer = new(_user)

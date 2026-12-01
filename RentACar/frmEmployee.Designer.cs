@@ -52,7 +52,7 @@
             SuspendLayout();
             //
             // pnlTabLayoutEmployeeForm
-            // 
+            //
             pnlTabLayoutEmployeeForm.BackColor = Color.FromArgb(244, 245, 247);
             pnlTabLayoutEmployeeForm.ColumnCount = 2;
             pnlTabLayoutEmployeeForm.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 235F));
@@ -69,7 +69,7 @@
             pnlTabLayoutEmployeeForm.TabIndex = 0;
             //
             // pnlEmployeeSidebar
-            // 
+            //
             pnlEmployeeSidebar.BackColor = Color.FromArgb(45, 45, 48);
             pnlEmployeeSidebar.ColumnCount = 1;
             pnlEmployeeSidebar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
@@ -87,189 +87,79 @@
             pnlEmployeeSidebar.Location = new Point(0, 0);
             pnlEmployeeSidebar.Margin = new Padding(0);
             pnlEmployeeSidebar.Name = "pnlEmployeeSidebar";
-            pnlEmployeeSidebar.Padding = new Padding(0, 24, 0, 0);
-            pnlEmployeeSidebar.RowCount = 6;
-            pnlEmployeeSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-            pnlEmployeeSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-            pnlEmployeeSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-            pnlEmployeeSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-            pnlEmployeeSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-            pnlEmployeeSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
-            pnlEmployeeSidebar.Size = new Size(220, 700);
+            pnlEmployeeSidebar.Padding = new Padding(0, 14, 0, 14);
+            pnlEmployeeSidebar.RowCount = 11;
+            pnlEmployeeSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 58F));
+            pnlEmployeeSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
+            pnlEmployeeSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
+            pnlEmployeeSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
+            pnlEmployeeSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
+            pnlEmployeeSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
+            pnlEmployeeSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
+            pnlEmployeeSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 0F));
+            pnlEmployeeSidebar.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            pnlEmployeeSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
+            pnlEmployeeSidebar.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
+            pnlEmployeeSidebar.Size = new Size(235, 820);
             pnlEmployeeSidebar.TabIndex = 0;
             //
             // lblEmployeeHeader
             //
             lblEmployeeHeader.Dock = DockStyle.Fill;
             lblEmployeeHeader.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            lblEmployeeHeader.ForeColor = Color.FromArgb(30, 41, 59);
-            lblEmployeeHeader.Margin = new Padding(4, 0, 4, 8);
+            lblEmployeeHeader.ForeColor = Color.White;
+            lblEmployeeHeader.Margin = new Padding(0);
+            lblEmployeeHeader.Padding = new Padding(20, 0, 12, 0);
             lblEmployeeHeader.Name = "lblEmployeeHeader";
             lblEmployeeHeader.Text = "Medewerkerspaneel";
             lblEmployeeHeader.TextAlign = ContentAlignment.MiddleLeft;
             //
-            // btnFleet
-            // 
-            btnFleet.BackColor = Color.FromArgb(45, 45, 48);
-            btnFleet.Cursor = Cursors.Hand;
-            btnFleet.Dock = DockStyle.Fill;
-            btnFleet.FlatAppearance.BorderSize = 0;
-            btnFleet.FlatAppearance.MouseOverBackColor = Color.FromArgb(63, 63, 70);
-            btnFleet.FlatStyle = FlatStyle.Flat;
-            btnFleet.Font = new Font("Segoe UI", 10.5F);
-            btnFleet.ForeColor = Color.White;
-            btnFleet.Location = new Point(0, 24);
-            btnFleet.Margin = new Padding(0);
-            btnFleet.Name = "btnFleet";
-            btnFleet.Padding = new Padding(24, 0, 0, 0);
-            btnFleet.Size = new Size(220, 56);
-            btnFleet.TabIndex = 0;
-            btnFleet.Text = "Wagenpark";
-            btnFleet.TextAlign = ContentAlignment.MiddleLeft;
-            btnFleet.UseVisualStyleBackColor = false;
-            btnFleet.Click += btnFleet_Click;
-            // 
-            // btnCustomers
-            // 
-            btnCustomers.BackColor = Color.FromArgb(45, 45, 48);
-            btnCustomers.Cursor = Cursors.Hand;
-            btnCustomers.Dock = DockStyle.Fill;
-            btnCustomers.FlatAppearance.BorderSize = 0;
-            btnCustomers.FlatAppearance.MouseOverBackColor = Color.FromArgb(63, 63, 70);
-            btnCustomers.FlatStyle = FlatStyle.Flat;
-            btnCustomers.Font = new Font("Segoe UI", 10.5F);
-            btnCustomers.ForeColor = Color.White;
-            btnCustomers.Location = new Point(0, 80);
-            btnCustomers.Margin = new Padding(0);
-            btnCustomers.Name = "btnCustomers";
-            btnCustomers.Padding = new Padding(24, 0, 0, 0);
-            btnCustomers.Size = new Size(220, 56);
-            btnCustomers.TabIndex = 1;
-            btnCustomers.Text = "Klanten";
-            btnCustomers.TextAlign = ContentAlignment.MiddleLeft;
-            btnCustomers.UseVisualStyleBackColor = false;
-            btnCustomers.Click += btnCustomers_Click;
-            // 
-            // btnDayOverview
-            // 
-            btnDayOverview.BackColor = Color.FromArgb(45, 45, 48);
-            btnDayOverview.Cursor = Cursors.Hand;
-            btnDayOverview.Dock = DockStyle.Fill;
-            btnDayOverview.FlatAppearance.BorderSize = 0;
-            btnDayOverview.FlatAppearance.MouseOverBackColor = Color.FromArgb(63, 63, 70);
-            btnDayOverview.FlatStyle = FlatStyle.Flat;
-            btnDayOverview.Font = new Font("Segoe UI", 10.5F);
-            btnDayOverview.ForeColor = Color.White;
-            btnDayOverview.Location = new Point(0, 136);
-            btnDayOverview.Margin = new Padding(0);
-            btnDayOverview.Name = "btnDayOverview";
-            btnDayOverview.Padding = new Padding(24, 0, 0, 0);
-            btnDayOverview.Size = new Size(220, 56);
-            btnDayOverview.TabIndex = 2;
-            btnDayOverview.Text = "Dagoverzicht";
-            btnDayOverview.TextAlign = ContentAlignment.MiddleLeft;
-            btnDayOverview.UseVisualStyleBackColor = false;
-            btnDayOverview.Click += btnDayOverview_Click;
-            // 
-            // btnOpeningHours
-            // 
-            btnOpeningHours.BackColor = Color.FromArgb(45, 45, 48);
-            btnOpeningHours.Cursor = Cursors.Hand;
-            btnOpeningHours.Dock = DockStyle.Fill;
-            btnOpeningHours.FlatAppearance.BorderSize = 0;
-            btnOpeningHours.FlatAppearance.MouseOverBackColor = Color.FromArgb(63, 63, 70);
-            btnOpeningHours.FlatStyle = FlatStyle.Flat;
-            btnOpeningHours.Font = new Font("Segoe UI", 10.5F);
-            btnOpeningHours.ForeColor = Color.White;
-            btnOpeningHours.Location = new Point(0, 192);
-            btnOpeningHours.Margin = new Padding(0);
-            btnOpeningHours.Name = "btnOpeningHours";
-            btnOpeningHours.Padding = new Padding(24, 0, 0, 0);
-            btnOpeningHours.Size = new Size(220, 56);
-            btnOpeningHours.TabIndex = 3;
-            btnOpeningHours.Text = "Openingstijden";
-            btnOpeningHours.TextAlign = ContentAlignment.MiddleLeft;
-            btnOpeningHours.UseVisualStyleBackColor = false;
-            btnOpeningHours.Click += btnOpeningHours_Click;
-            // 
-            // btnOpenAdminPanel
-            // 
-            btnOpenAdminPanel.BackColor = Color.FromArgb(45, 45, 48);
-            btnOpenAdminPanel.Cursor = Cursors.Hand;
-            btnOpenAdminPanel.Dock = DockStyle.Fill;
-            btnOpenAdminPanel.FlatAppearance.BorderSize = 0;
-            btnOpenAdminPanel.FlatAppearance.MouseOverBackColor = Color.FromArgb(63, 63, 70);
-            btnOpenAdminPanel.FlatStyle = FlatStyle.Flat;
-            btnOpenAdminPanel.Font = new Font("Segoe UI", 10.5F);
-            btnOpenAdminPanel.ForeColor = Color.White;
-            btnOpenAdminPanel.Location = new Point(0, 248);
-            btnOpenAdminPanel.Margin = new Padding(0);
-            btnOpenAdminPanel.Name = "btnOpenAdminPanel";
-            btnOpenAdminPanel.Padding = new Padding(24, 0, 0, 0);
-            btnOpenAdminPanel.Size = new Size(220, 56);
-            btnOpenAdminPanel.TabIndex = 4;
-            btnOpenAdminPanel.Text = "Admin";
-            btnOpenAdminPanel.TextAlign = ContentAlignment.MiddleLeft;
-            btnOpenAdminPanel.UseVisualStyleBackColor = false;
-            btnOpenAdminPanel.Visible = false;
+            // Sidebar navigation buttons
             //
-            // btnBack
-            // 
-            btnBack.BackColor = Color.FromArgb(45, 45, 48);
-            btnBack.Cursor = Cursors.Hand;
-            btnBack.Dock = DockStyle.Fill;
-            btnBack.FlatAppearance.BorderSize = 0;
-            btnBack.FlatAppearance.MouseOverBackColor = Color.FromArgb(63, 63, 70);
-            btnBack.FlatStyle = FlatStyle.Flat;
-            btnBack.Font = new Font("Segoe UI", 10.5F);
-            btnBack.ForeColor = Color.White;
-            btnBack.Location = new Point(0, 304);
-            btnBack.Margin = new Padding(0);
-            btnBack.Name = "btnBack";
-            btnBack.Padding = new Padding(24, 0, 0, 0);
-            btnBack.Size = new Size(220, 56);
-            btnBack.TabIndex = 5;
-            btnBack.Text = "Terug";
-            btnBack.TextAlign = ContentAlignment.MiddleLeft;
-            btnBack.UseVisualStyleBackColor = false;
-            btnBack.Click += btnBack_Click;
-            // 
+            ConfigureNavButton(btnFleet, "btnFleet", "Wagenpark", 0, btnFleet_Click);
+            ConfigureNavButton(btnCustomers, "btnCustomers", "Klantenbeheer", 1, btnCustomers_Click);
+            ConfigureNavButton(btnDayOverview, "btnDayOverview", "Dagoverzicht", 2, btnDayOverview_Click);
+            ConfigureNavButton(btnReservations, "btnReservations", "Reservering aanmaken", 3, btnReservations_Click);
+            ConfigureNavButton(btnSchedule, "btnSchedule", "Mijn rooster", 4, btnSchedule_Click);
+            ConfigureNavButton(btnOpeningHours, "btnOpeningHours", "Openingstijden", 5, btnOpeningHours_Click);
+            ConfigureNavButton(btnOpenAdminPanel, "btnOpenAdminPanel", "Admin paneel", 6, btnOpenAdminPanel_Click);
+            btnOpenAdminPanel.Visible = false;
+            ConfigureNavButton(btnBack, "btnBack", "Terug naar overzicht", 7, btnBack_Click);
+            ConfigureNavButton(btnLogout, "btnLogout", "Uitloggen", 8, btnLogout_Click);
+            btnLogout.BackColor = Color.FromArgb(200, 40, 50);
+            btnLogout.FlatAppearance.MouseOverBackColor = Color.FromArgb(220, 70, 80);
+            btnLogout.ForeColor = Color.White;
+            //
             // pnlEmployeeContent
-            // 
+            //
             pnlEmployeeContent.BackColor = Color.Transparent;
             pnlEmployeeContent.ColumnCount = 1;
             pnlEmployeeContent.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             pnlEmployeeContent.Controls.Add(pnlTabTopBarEmployee, 0, 0);
             pnlEmployeeContent.Controls.Add(dgvCars, 0, 1);
             pnlEmployeeContent.Dock = DockStyle.Fill;
-            pnlEmployeeContent.Location = new Point(220, 0);
+            pnlEmployeeContent.Location = new Point(235, 0);
             pnlEmployeeContent.Margin = new Padding(0);
             pnlEmployeeContent.Name = "pnlEmployeeContent";
-            pnlEmployeeContent.Padding = new Padding(24);
+            pnlEmployeeContent.Padding = new Padding(20);
             pnlEmployeeContent.RowCount = 2;
-            pnlEmployeeContent.RowStyles.Add(new RowStyle(SizeType.Absolute, 76F));
+            pnlEmployeeContent.RowStyles.Add(new RowStyle(SizeType.Absolute, 68F));
             pnlEmployeeContent.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            pnlEmployeeContent.Size = new Size(1180, 700);
+            pnlEmployeeContent.Size = new Size(1205, 820);
             pnlEmployeeContent.TabIndex = 1;
             //
             // pnlTabTopBarEmployee
-            // 
+            //
             pnlTabTopBarEmployee.BackColor = Color.White;
             pnlTabTopBarEmployee.ColumnCount = 8;
-            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 75F));
-            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 200F));
-            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 65F));
-            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 165F));
-            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150F));
-            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150F));
-            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150F));
+            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 72F));
             pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 58F));
+            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 60F));
             pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 165F));
-            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 138F));
-            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 138F));
-            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 138F));
-            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 145F));
+            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 142F));
+            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 142F));
+            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 142F));
+            pnlTabTopBarEmployee.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150F));
             pnlTabTopBarEmployee.Controls.Add(lblSearch, 0, 0);
             pnlTabTopBarEmployee.Controls.Add(txtSearch, 1, 0);
             pnlTabTopBarEmployee.Controls.Add(lblStatusFilter, 2, 0);
@@ -279,13 +169,11 @@
             pnlTabTopBarEmployee.Controls.Add(btnSetCarOutOfService, 6, 0);
             pnlTabTopBarEmployee.Controls.Add(btnDeleteCar, 7, 0);
             pnlTabTopBarEmployee.Dock = DockStyle.Fill;
-            pnlTabTopBarEmployee.Location = new Point(24, 24);
             pnlTabTopBarEmployee.Margin = new Padding(0, 0, 0, 12);
             pnlTabTopBarEmployee.Name = "pnlTabTopBarEmployee";
-            pnlTabTopBarEmployee.Padding = new Padding(12, 10, 12, 10);
+            pnlTabTopBarEmployee.Padding = new Padding(12, 8, 12, 8);
             pnlTabTopBarEmployee.RowCount = 1;
             pnlTabTopBarEmployee.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            pnlTabTopBarEmployee.Size = new Size(1132, 64);
             pnlTabTopBarEmployee.TabIndex = 0;
             //
             // lblSearch
@@ -293,24 +181,23 @@
             lblSearch.Anchor = AnchorStyles.Left;
             lblSearch.AutoSize = true;
             lblSearch.BackColor = Color.Transparent;
-            lblSearch.Font = new Font("Segoe UI", 10.5F);
+            lblSearch.Font = new Font("Segoe UI", 10F);
             lblSearch.ForeColor = Color.FromArgb(73, 80, 87);
-            lblSearch.Location = new Point(15, 22);
+            lblSearch.Margin = new Padding(2, 0, 4, 0);
             lblSearch.Name = "lblSearch";
             lblSearch.TabIndex = 0;
             lblSearch.Text = "Zoeken:";
             //
             // txtSearch
-            // 
+            //
             txtSearch.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             txtSearch.BackColor = Color.White;
             txtSearch.BorderStyle = BorderStyle.FixedSingle;
-            txtSearch.Font = new Font("Segoe UI", 11F);
+            txtSearch.Font = new Font("Segoe UI", 10.5F);
             txtSearch.ForeColor = Color.FromArgb(33, 37, 41);
-            txtSearch.Location = new Point(90, 16);
-            txtSearch.Margin = new Padding(3, 3, 8, 3);
+            txtSearch.Margin = new Padding(3, 0, 12, 0);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(189, 31);
+            txtSearch.PlaceholderText = "Zoek op merk, model of kenteken...";
             txtSearch.TabIndex = 1;
             txtSearch.TextChanged += txtSearch_TextChanged;
             //
@@ -319,100 +206,62 @@
             lblStatusFilter.Anchor = AnchorStyles.Left;
             lblStatusFilter.AutoSize = true;
             lblStatusFilter.BackColor = Color.Transparent;
-            lblStatusFilter.Font = new Font("Segoe UI", 10.5F);
+            lblStatusFilter.Font = new Font("Segoe UI", 10F);
             lblStatusFilter.ForeColor = Color.FromArgb(73, 80, 87);
-            lblStatusFilter.Location = new Point(290, 22);
+            lblStatusFilter.Margin = new Padding(2, 0, 4, 0);
             lblStatusFilter.Name = "lblStatusFilter";
             lblStatusFilter.TabIndex = 2;
             lblStatusFilter.Text = "Status:";
             //
             // cmbStatusFilter
-            // 
+            //
             cmbStatusFilter.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             cmbStatusFilter.BackColor = Color.White;
             cmbStatusFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbStatusFilter.FlatStyle = FlatStyle.Flat;
-            cmbStatusFilter.Font = new Font("Segoe UI", 10.5F);
+            cmbStatusFilter.Font = new Font("Segoe UI", 10F);
             cmbStatusFilter.ForeColor = Color.FromArgb(33, 37, 41);
-            cmbStatusFilter.Items.AddRange(new object[] { "Alle statussen", "beschikbaar", "verhuurd", "onderhoud", "buiten gebruik" });
-            cmbStatusFilter.Location = new Point(355, 16);
-            cmbStatusFilter.Margin = new Padding(3, 3, 12, 3);
+            cmbStatusFilter.Items.AddRange(new object[]
+            {
+                "Alle statussen",
+                "beschikbaar",
+                "verhuurd",
+                "onderhoud",
+                "buiten gebruik"
+            });
+            cmbStatusFilter.Margin = new Padding(3, 0, 12, 0);
             cmbStatusFilter.Name = "cmbStatusFilter";
-            cmbStatusFilter.Size = new Size(150, 31);
             cmbStatusFilter.TabIndex = 3;
             cmbStatusFilter.SelectedIndexChanged += cmbStatusFilter_SelectedIndexChanged;
             //
             // btnAddCar
-            // 
-            btnAddCar.BackColor = Color.FromArgb(0, 120, 212);
-            btnAddCar.Cursor = Cursors.Hand;
-            btnAddCar.Dock = DockStyle.Fill;
-            btnAddCar.FlatAppearance.BorderSize = 0;
-            btnAddCar.FlatAppearance.MouseOverBackColor = Color.FromArgb(43, 138, 222);
-            btnAddCar.FlatStyle = FlatStyle.Flat;
-            btnAddCar.Font = new Font("Segoe UI", 10.5F);
-            btnAddCar.ForeColor = Color.White;
-            btnAddCar.Location = new Point(520, 13);
-            btnAddCar.Margin = new Padding(3, 3, 8, 3);
-            btnAddCar.Name = "btnAddCar";
-            btnAddCar.Size = new Size(139, 38);
-            btnAddCar.TabIndex = 4;
-            btnAddCar.Text = "Auto toevoegen";
-            btnAddCar.UseVisualStyleBackColor = false;
-            btnAddCar.Click += btnAddCar_Click;
+            //
+            ConfigureActionButton(
+                btnAddCar, "btnAddCar", "Auto toevoegen", 4,
+                Color.FromArgb(0, 120, 212), Color.FromArgb(43, 138, 222),
+                btnAddCar_Click);
             //
             // btnEditCar
-            // 
-            btnEditCar.BackColor = Color.FromArgb(0, 120, 212);
-            btnEditCar.Cursor = Cursors.Hand;
-            btnEditCar.Dock = DockStyle.Fill;
-            btnEditCar.FlatAppearance.BorderSize = 0;
-            btnEditCar.FlatAppearance.MouseOverBackColor = Color.FromArgb(43, 138, 222);
-            btnEditCar.FlatStyle = FlatStyle.Flat;
-            btnEditCar.Font = new Font("Segoe UI", 10.5F);
-            btnEditCar.ForeColor = Color.White;
-            btnEditCar.Location = new Point(670, 13);
-            btnEditCar.Margin = new Padding(3, 3, 8, 3);
-            btnEditCar.Name = "btnEditCar";
-            btnEditCar.Size = new Size(139, 38);
-            btnEditCar.TabIndex = 5;
-            btnEditCar.Text = "Auto bewerken";
-            btnEditCar.UseVisualStyleBackColor = false;
-            btnEditCar.Click += btnEditCar_Click;
+            //
+            ConfigureActionButton(
+                btnEditCar, "btnEditCar", "Auto bewerken", 5,
+                Color.FromArgb(0, 120, 212), Color.FromArgb(43, 138, 222),
+                btnEditCar_Click);
             //
             // btnSetCarOutOfService
-            // 
-            btnSetCarOutOfService.BackColor = Color.FromArgb(200, 40, 50);
-            btnSetCarOutOfService.Cursor = Cursors.Hand;
-            btnSetCarOutOfService.Dock = DockStyle.Fill;
-            btnSetCarOutOfService.FlatAppearance.BorderSize = 0;
-            btnSetCarOutOfService.FlatAppearance.MouseOverBackColor = Color.FromArgb(220, 70, 80);
-            btnSetCarOutOfService.FlatStyle = FlatStyle.Flat;
-            btnSetCarOutOfService.Font = new Font("Segoe UI", 10.5F);
-            btnSetCarOutOfService.ForeColor = Color.White;
-            btnSetCarOutOfService.Location = new Point(820, 13);
-            btnSetCarOutOfService.Margin = new Padding(3, 3, 8, 3);
-            btnSetCarOutOfService.Name = "btnSetCarOutOfService";
-            btnSetCarOutOfService.Size = new Size(139, 38);
-            btnSetCarOutOfService.TabIndex = 6;
-            btnSetCarOutOfService.Text = "Buiten gebruik";
-            btnSetCarOutOfService.UseVisualStyleBackColor = false;
-            btnSetCarOutOfService.Click += btnSetCarOutOfService_Click;
+            //
+            ConfigureActionButton(
+                btnSetCarOutOfService, "btnSetCarOutOfService", "Buiten gebruik", 6,
+                Color.FromArgb(217, 119, 6), Color.FromArgb(245, 158, 11),
+                btnSetCarOutOfService_Click);
             //
             // btnDeleteCar
             //
-            btnDeleteCar.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            btnDeleteCar.BackColor = Color.FromArgb(220, 38, 38);
-            btnDeleteCar.FlatAppearance.BorderSize = 0;
-            btnDeleteCar.FlatStyle = FlatStyle.Flat;
-            btnDeleteCar.ForeColor = Color.White;
-            btnDeleteCar.Height = 36;
+            ConfigureActionButton(
+                btnDeleteCar, "btnDeleteCar", "Auto verwijderen", 7,
+                Color.FromArgb(200, 40, 50), Color.FromArgb(220, 70, 80),
+                btnDeleteCar_Click);
             btnDeleteCar.Margin = new Padding(4, 0, 0, 0);
-            btnDeleteCar.Name = "btnDeleteCar";
-            btnDeleteCar.TabIndex = 7;
-            btnDeleteCar.Text = "Auto verwijderen";
-            btnDeleteCar.UseVisualStyleBackColor = false;
-            btnDeleteCar.Click += btnDeleteCar_Click;
             //
             // dgvCars
             //
@@ -434,9 +283,9 @@
             headerStyle.SelectionForeColor = Color.FromArgb(73, 80, 87);
             dgvCars.ColumnHeadersDefaultCellStyle = headerStyle;
             dgvCars.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvCars.ColumnHeadersHeight = 44;
+            dgvCars.ColumnHeadersHeight = 42;
             cellStyle.BackColor = Color.White;
-            cellStyle.Font = new Font("Segoe UI", 10.5F);
+            cellStyle.Font = new Font("Segoe UI", 10F);
             cellStyle.ForeColor = Color.FromArgb(33, 37, 41);
             cellStyle.Padding = new Padding(8, 0, 8, 0);
             cellStyle.SelectionBackColor = Color.FromArgb(222, 237, 252);
@@ -445,16 +294,13 @@
             dgvCars.Dock = DockStyle.Fill;
             dgvCars.EnableHeadersVisualStyles = false;
             dgvCars.GridColor = Color.FromArgb(230, 232, 236);
-            dgvCars.Location = new Point(24, 100);
             dgvCars.Margin = new Padding(0);
             dgvCars.MultiSelect = false;
             dgvCars.Name = "dgvCars";
             dgvCars.ReadOnly = true;
             dgvCars.RowHeadersVisible = false;
-            dgvCars.RowHeadersWidth = 51;
-            dgvCars.RowTemplate.Height = 40;
+            dgvCars.RowTemplate.Height = 38;
             dgvCars.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCars.Size = new Size(1132, 576);
             dgvCars.TabIndex = 1;
             //
             // frmEmployee
@@ -462,7 +308,8 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(244, 245, 247);
-            ClientSize = new Size(1400, 700);
+            ClientSize = new Size(1440, 820);
+            MinimumSize = new Size(1180, 680);
             Controls.Add(pnlTabLayoutEmployeeForm);
             Name = "frmEmployee";
             StartPosition = FormStartPosition.CenterScreen;
@@ -485,17 +332,45 @@
             EventHandler onClick)
         {
             button.Dock = DockStyle.Fill;
+            button.Cursor = Cursors.Hand;
             button.FlatStyle = FlatStyle.Flat;
-            button.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
-            button.BackColor = Color.White;
-            button.ForeColor = Color.FromArgb(30, 41, 59);
-            button.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
-            button.Margin = new Padding(0, 3, 0, 3);
+            button.FlatAppearance.BorderSize = 0;
+            button.FlatAppearance.MouseOverBackColor = Color.FromArgb(63, 63, 70);
+            button.BackColor = Color.FromArgb(45, 45, 48);
+            button.ForeColor = Color.White;
+            button.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            button.Margin = new Padding(0);
             button.Name = name;
             button.TabIndex = tabIndex;
             button.Text = text;
             button.TextAlign = ContentAlignment.MiddleLeft;
-            button.Padding = new Padding(10, 0, 0, 0);
+            button.Padding = new Padding(20, 0, 0, 0);
+            button.UseVisualStyleBackColor = false;
+            button.Click += onClick;
+        }
+
+        private static void ConfigureActionButton(
+            Button button,
+            string name,
+            string text,
+            int tabIndex,
+            Color backColor,
+            Color hoverColor,
+            EventHandler onClick)
+        {
+            button.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            button.Height = 36;
+            button.BackColor = backColor;
+            button.Cursor = Cursors.Hand;
+            button.FlatStyle = FlatStyle.Flat;
+            button.FlatAppearance.BorderSize = 0;
+            button.FlatAppearance.MouseOverBackColor = hoverColor;
+            button.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            button.ForeColor = Color.White;
+            button.Margin = new Padding(4, 0, 4, 0);
+            button.Name = name;
+            button.TabIndex = tabIndex;
+            button.Text = text;
             button.UseVisualStyleBackColor = false;
             button.Click += onClick;
         }
