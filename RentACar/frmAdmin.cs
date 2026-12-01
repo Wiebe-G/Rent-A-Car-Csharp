@@ -145,8 +145,15 @@
 
         private void RenderPlanningMenu()
         {
-            MessageBox.Show("Nog niet af ");
+            MessageBox.Show("Je kunt planning nog niet aanpassen of verwijderen dus weet HEEL zeker als je planning aanmaakt ");
             spltAdminLayout.Panel2.Controls.Clear();
+
+            userCtrlAdminPlanning planning = new()
+            {
+                Dock = DockStyle.Fill
+            };
+
+            spltAdminLayout.Panel2.Controls.Add(planning);
         }
 
         private void RenderDashboardMenu()
