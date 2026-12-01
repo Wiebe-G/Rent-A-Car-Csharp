@@ -124,7 +124,50 @@ namespace RentACar
 
         private void btnSavePlanning_Click(object sender, EventArgs e)
         {
-            MessageBox.Show($"{cmbWhoToPlanIn.SelectedValue ?? "test"}");
+
+            int Id = (int)cmbWhoToPlanIn.SelectedValue;
+            DateOnly Date = DateOnly.FromDateTime(dateTimeMakePlanning.Value);
+            TimeOnly Start = TimeOnly.FromDateTime(dateTimeStart.Value);
+            TimeOnly End = TimeOnly.FromDateTime(dateTimeEnd.Value);
+            if (!ValidateInput(Id, Date, Start, End))
+                return;
+
+            if (!CreatePlanning(Id, Date, Start, End))
+                return;
+
+            MessageBox.Show("Planning aangemaakt!");
+        }
+
+        private bool ValidateInput(int Id, DateOnly Date, TimeOnly Start, TimeOnly End)
+        {
+            if (Id <= 0)
+            {
+                MessageBox.Show("Medewerker niet gevonden.");
+                return false;
+            }
+
+            if (Date < DateOnly.FromDateTime(DateTime.Today))
+            {
+                MessageBox.Show("Datum is in verleden.");
+                return false;
+            }
+
+            return true;
+        }
+
+        private bool CreatePlanning(int Id, DateOnly Date, TimeOnly Start, TimeOnly End)
+        {
+            MySqlConnection conn = new(passwords.ConnStr);
+            conn.Open();
+
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = "INSERT INTO planning (employee_id, date, starttime, endtime) VALUES (@emp, @date, @start, @end)";
+            cmd.Parameters.AddWithValue("@emp", Id);
+            cmd.Parameters.AddWithValue("@date", Date.ToDateTime(TimeOnly.MinValue));
+            cmd.Parameters.AddWithValue("@start", Start.ToTimeSpan());
+            cmd.Parameters.AddWithValue("@end", End.ToTimeSpan());
+
+            return cmd.ExecuteNonQuery() > 0;
         }
     }
 }
