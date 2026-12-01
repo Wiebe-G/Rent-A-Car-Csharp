@@ -51,7 +51,7 @@
             // 
             // pnlTabEditUser
             // 
-            pnlTabEditUser.BackColor = SystemColors.ControlLight;
+            pnlTabEditUser.BackColor = Color.FromArgb(244, 245, 247);
             pnlTabEditUser.ColumnCount = 3;
             pnlTabEditUser.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
             pnlTabEditUser.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
@@ -86,7 +86,10 @@
             // lblName
             // 
             lblName.AutoSize = true;
+            lblName.BackColor = Color.Transparent;
             lblName.Dock = DockStyle.Fill;
+            lblName.Font = new Font("Segoe UI", 10.5F);
+            lblName.ForeColor = Color.FromArgb(73, 80, 87);
             lblName.Location = new Point(3, 0);
             lblName.Name = "lblName";
             lblName.Size = new Size(223, 78);
@@ -96,30 +99,35 @@
             // 
             // txtFname
             // 
-            txtFname.BackColor = SystemColors.ControlLight;
-            txtFname.Dock = DockStyle.Fill;
-            txtFname.Location = new Point(239, 10);
+            txtFname.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            txtFname.BackColor = Color.White;
+            txtFname.BorderStyle = BorderStyle.FixedSingle;
+            txtFname.Font = new Font("Segoe UI", 11F);
+            txtFname.ForeColor = Color.FromArgb(33, 37, 41);
+            txtFname.Location = new Point(239, 23);
             txtFname.Margin = new Padding(10);
-            txtFname.Multiline = true;
             txtFname.Name = "txtFname";
             txtFname.PlaceholderText = "Voornaam";
-            txtFname.Size = new Size(438, 58);
+            txtFname.Size = new Size(438, 31);
             txtFname.TabIndex = 1;
             // 
             // txtLname
             // 
-            txtLname.BackColor = SystemColors.ControlLight;
-            txtLname.Dock = DockStyle.Fill;
-            txtLname.Location = new Point(697, 10);
+            txtLname.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            txtLname.BackColor = Color.White;
+            txtLname.BorderStyle = BorderStyle.FixedSingle;
+            txtLname.Font = new Font("Segoe UI", 11F);
+            txtLname.ForeColor = Color.FromArgb(33, 37, 41);
+            txtLname.Location = new Point(697, 23);
             txtLname.Margin = new Padding(10);
-            txtLname.Multiline = true;
             txtLname.Name = "txtLname";
             txtLname.PlaceholderText = "Achternaam";
-            txtLname.Size = new Size(440, 58);
+            txtLname.Size = new Size(440, 31);
             txtLname.TabIndex = 4;
             // 
             // pnlTabAddress
             // 
+            pnlTabAddress.BackColor = Color.Transparent;
             pnlTabAddress.ColumnCount = 2;
             pnlTabAddress.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             pnlTabAddress.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
@@ -135,32 +143,39 @@
             // 
             // txtCity
             // 
-            txtCity.BackColor = SystemColors.ControlLight;
-            txtCity.Dock = DockStyle.Fill;
-            txtCity.Location = new Point(10, 10);
+            txtCity.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            txtCity.BackColor = Color.White;
+            txtCity.BorderStyle = BorderStyle.FixedSingle;
+            txtCity.Font = new Font("Segoe UI", 11F);
+            txtCity.ForeColor = Color.FromArgb(33, 37, 41);
+            txtCity.Location = new Point(10, 20);
             txtCity.Margin = new Padding(10);
-            txtCity.Multiline = true;
             txtCity.Name = "txtCity";
             txtCity.PlaceholderText = "Stad";
-            txtCity.Size = new Size(206, 52);
+            txtCity.Size = new Size(206, 31);
             txtCity.TabIndex = 0;
             // 
             // txtZipCode
             // 
-            txtZipCode.BackColor = SystemColors.ControlLight;
-            txtZipCode.Dock = DockStyle.Fill;
-            txtZipCode.Location = new Point(236, 10);
+            txtZipCode.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            txtZipCode.BackColor = Color.White;
+            txtZipCode.BorderStyle = BorderStyle.FixedSingle;
+            txtZipCode.Font = new Font("Segoe UI", 11F);
+            txtZipCode.ForeColor = Color.FromArgb(33, 37, 41);
+            txtZipCode.Location = new Point(236, 20);
             txtZipCode.Margin = new Padding(10);
-            txtZipCode.Multiline = true;
             txtZipCode.Name = "txtZipCode";
             txtZipCode.PlaceholderText = "Postcode";
-            txtZipCode.Size = new Size(206, 52);
+            txtZipCode.Size = new Size(206, 31);
             txtZipCode.TabIndex = 1;
             // 
             // lblAddress
             // 
             lblAddress.AutoSize = true;
+            lblAddress.BackColor = Color.Transparent;
             lblAddress.Dock = DockStyle.Fill;
+            lblAddress.Font = new Font("Segoe UI", 10.5F);
+            lblAddress.ForeColor = Color.FromArgb(73, 80, 87);
             lblAddress.Location = new Point(3, 78);
             lblAddress.Name = "lblAddress";
             lblAddress.Size = new Size(223, 78);
@@ -171,7 +186,10 @@
             // lblEmail
             // 
             lblEmail.AutoSize = true;
+            lblEmail.BackColor = Color.Transparent;
             lblEmail.Dock = DockStyle.Fill;
+            lblEmail.Font = new Font("Segoe UI", 10.5F);
+            lblEmail.ForeColor = Color.FromArgb(73, 80, 87);
             lblEmail.Location = new Point(3, 156);
             lblEmail.Name = "lblEmail";
             lblEmail.Size = new Size(223, 78);
@@ -181,32 +199,39 @@
             // 
             // txtStreetname
             // 
-            txtStreetname.BackColor = SystemColors.ControlLight;
-            txtStreetname.Dock = DockStyle.Fill;
-            txtStreetname.Location = new Point(697, 88);
+            txtStreetname.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            txtStreetname.BackColor = Color.White;
+            txtStreetname.BorderStyle = BorderStyle.FixedSingle;
+            txtStreetname.Font = new Font("Segoe UI", 11F);
+            txtStreetname.ForeColor = Color.FromArgb(33, 37, 41);
+            txtStreetname.Location = new Point(697, 101);
             txtStreetname.Margin = new Padding(10);
-            txtStreetname.Multiline = true;
             txtStreetname.Name = "txtStreetname";
             txtStreetname.PlaceholderText = "Straatnaam en huisnummer";
-            txtStreetname.Size = new Size(440, 58);
+            txtStreetname.Size = new Size(440, 31);
             txtStreetname.TabIndex = 9;
             // 
             // txtEmail
             // 
-            txtEmail.BackColor = SystemColors.ControlLight;
-            txtEmail.Dock = DockStyle.Fill;
-            txtEmail.Location = new Point(239, 166);
+            txtEmail.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            txtEmail.BackColor = Color.White;
+            txtEmail.BorderStyle = BorderStyle.FixedSingle;
+            txtEmail.Font = new Font("Segoe UI", 11F);
+            txtEmail.ForeColor = Color.FromArgb(33, 37, 41);
+            txtEmail.Location = new Point(239, 179);
             txtEmail.Margin = new Padding(10);
-            txtEmail.Multiline = true;
             txtEmail.Name = "txtEmail";
             txtEmail.PlaceholderText = "Email-adres";
-            txtEmail.Size = new Size(438, 58);
+            txtEmail.Size = new Size(438, 31);
             txtEmail.TabIndex = 10;
             // 
             // lblRole
             // 
             lblRole.AutoSize = true;
+            lblRole.BackColor = Color.Transparent;
             lblRole.Dock = DockStyle.Fill;
+            lblRole.Font = new Font("Segoe UI", 10.5F);
+            lblRole.ForeColor = Color.FromArgb(73, 80, 87);
             lblRole.Location = new Point(3, 234);
             lblRole.Name = "lblRole";
             lblRole.Size = new Size(223, 78);
@@ -216,18 +241,28 @@
             // 
             // cmbRole
             // 
-            cmbRole.BackColor = SystemColors.ControlLight;
-            cmbRole.Dock = DockStyle.Fill;
+            cmbRole.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            cmbRole.BackColor = Color.White;
+            cmbRole.FlatStyle = FlatStyle.Flat;
+            cmbRole.Font = new Font("Segoe UI", 11F);
+            cmbRole.ForeColor = Color.FromArgb(33, 37, 41);
             cmbRole.FormattingEnabled = true;
-            cmbRole.Location = new Point(232, 237);
+            cmbRole.Location = new Point(239, 258);
+            cmbRole.Margin = new Padding(10);
             cmbRole.Name = "cmbRole";
-            cmbRole.Size = new Size(452, 28);
+            cmbRole.Size = new Size(438, 33);
             cmbRole.TabIndex = 13;
             // 
             // btnUpdateUser
             // 
-            btnUpdateUser.BackColor = Color.DarkOrchid;
+            btnUpdateUser.BackColor = Color.FromArgb(0, 120, 212);
+            btnUpdateUser.Cursor = Cursors.Hand;
             btnUpdateUser.Dock = DockStyle.Fill;
+            btnUpdateUser.FlatAppearance.BorderSize = 0;
+            btnUpdateUser.FlatAppearance.MouseOverBackColor = Color.FromArgb(43, 138, 222);
+            btnUpdateUser.FlatStyle = FlatStyle.Flat;
+            btnUpdateUser.Font = new Font("Segoe UI", 10.5F);
+            btnUpdateUser.ForeColor = Color.White;
             btnUpdateUser.Location = new Point(244, 405);
             btnUpdateUser.Margin = new Padding(15);
             btnUpdateUser.Name = "btnUpdateUser";
@@ -239,8 +274,14 @@
             // 
             // btnCancel
             // 
-            btnCancel.BackColor = Color.Silver;
+            btnCancel.BackColor = Color.FromArgb(108, 117, 125);
+            btnCancel.Cursor = Cursors.Hand;
             btnCancel.Dock = DockStyle.Fill;
+            btnCancel.FlatAppearance.BorderSize = 0;
+            btnCancel.FlatAppearance.MouseOverBackColor = Color.FromArgb(130, 139, 147);
+            btnCancel.FlatStyle = FlatStyle.Flat;
+            btnCancel.Font = new Font("Segoe UI", 10.5F);
+            btnCancel.ForeColor = Color.White;
             btnCancel.Location = new Point(15, 405);
             btnCancel.Margin = new Padding(15);
             btnCancel.Name = "btnCancel";
@@ -252,7 +293,10 @@
             // lblStatus
             // 
             lblStatus.AutoSize = true;
+            lblStatus.BackColor = Color.Transparent;
             lblStatus.Dock = DockStyle.Fill;
+            lblStatus.Font = new Font("Segoe UI", 10.5F);
+            lblStatus.ForeColor = Color.FromArgb(73, 80, 87);
             lblStatus.Location = new Point(3, 312);
             lblStatus.Name = "lblStatus";
             lblStatus.Size = new Size(223, 78);
@@ -262,17 +306,22 @@
             // 
             // lstStatus
             // 
+            lstStatus.BackColor = Color.White;
+            lstStatus.BorderStyle = BorderStyle.FixedSingle;
+            lstStatus.Font = new Font("Segoe UI", 10.5F);
+            lstStatus.ForeColor = Color.FromArgb(33, 37, 41);
             lstStatus.FormattingEnabled = true;
-            lstStatus.Location = new Point(232, 315);
+            lstStatus.Location = new Point(239, 322);
+            lstStatus.Margin = new Padding(10);
             lstStatus.Name = "lstStatus";
-            lstStatus.Size = new Size(150, 64);
+            lstStatus.Size = new Size(150, 62);
             lstStatus.TabIndex = 15;
             // 
             // frmAdminEditUser
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.ControlLight;
+            BackColor = Color.FromArgb(244, 245, 247);
             ClientSize = new Size(1147, 471);
             Controls.Add(pnlTabEditUser);
             Name = "frmAdminEditUser";

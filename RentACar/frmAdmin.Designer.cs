@@ -54,44 +54,53 @@
             // 
             // pnlTabLayoutAdmin
             // 
-            pnlTabLayoutAdmin.BackColor = SystemColors.ControlLight;
+            pnlTabLayoutAdmin.BackColor = Color.FromArgb(244, 245, 247);
             pnlTabLayoutAdmin.ColumnCount = 1;
             pnlTabLayoutAdmin.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            pnlTabLayoutAdmin.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
             pnlTabLayoutAdmin.Controls.Add(pnlTabTopBarAdmin, 0, 0);
             pnlTabLayoutAdmin.Controls.Add(spltAdminLayout, 0, 1);
             pnlTabLayoutAdmin.Dock = DockStyle.Fill;
             pnlTabLayoutAdmin.Location = new Point(0, 0);
+            pnlTabLayoutAdmin.Margin = new Padding(0);
             pnlTabLayoutAdmin.Name = "pnlTabLayoutAdmin";
             pnlTabLayoutAdmin.RowCount = 2;
-            pnlTabLayoutAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 15F));
-            pnlTabLayoutAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 85F));
+            pnlTabLayoutAdmin.RowStyles.Add(new RowStyle(SizeType.Absolute, 64F));
+            pnlTabLayoutAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             pnlTabLayoutAdmin.Size = new Size(1162, 478);
             pnlTabLayoutAdmin.TabIndex = 0;
             // 
             // pnlTabTopBarAdmin
             // 
+            pnlTabTopBarAdmin.BackColor = Color.White;
             pnlTabTopBarAdmin.ColumnCount = 3;
-            pnlTabTopBarAdmin.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-            pnlTabTopBarAdmin.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60F));
-            pnlTabTopBarAdmin.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            pnlTabTopBarAdmin.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 280F));
+            pnlTabTopBarAdmin.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            pnlTabTopBarAdmin.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 160F));
             pnlTabTopBarAdmin.Controls.Add(btnLogout, 2, 0);
             pnlTabTopBarAdmin.Controls.Add(btnBack, 0, 0);
             pnlTabTopBarAdmin.Dock = DockStyle.Fill;
-            pnlTabTopBarAdmin.Location = new Point(3, 3);
+            pnlTabTopBarAdmin.Location = new Point(0, 0);
+            pnlTabTopBarAdmin.Margin = new Padding(0);
             pnlTabTopBarAdmin.Name = "pnlTabTopBarAdmin";
+            pnlTabTopBarAdmin.Padding = new Padding(12, 10, 12, 10);
             pnlTabTopBarAdmin.RowCount = 1;
-            pnlTabTopBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            pnlTabTopBarAdmin.Size = new Size(1156, 65);
+            pnlTabTopBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            pnlTabTopBarAdmin.Size = new Size(1162, 64);
             pnlTabTopBarAdmin.TabIndex = 0;
             // 
             // btnLogout
             // 
-            btnLogout.BackColor = Color.Red;
+            btnLogout.BackColor = Color.FromArgb(200, 40, 50);
+            btnLogout.Cursor = Cursors.Hand;
             btnLogout.Dock = DockStyle.Fill;
-            btnLogout.Location = new Point(927, 3);
+            btnLogout.FlatAppearance.BorderSize = 0;
+            btnLogout.FlatAppearance.MouseOverBackColor = Color.FromArgb(220, 70, 80);
+            btnLogout.FlatStyle = FlatStyle.Flat;
+            btnLogout.Font = new Font("Segoe UI", 10.5F);
+            btnLogout.ForeColor = Color.White;
+            btnLogout.Location = new Point(990, 13);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(226, 59);
+            btnLogout.Size = new Size(154, 38);
             btnLogout.TabIndex = 0;
             btnLogout.Text = "Log uit";
             btnLogout.UseVisualStyleBackColor = false;
@@ -99,11 +108,17 @@
             // 
             // btnBack
             // 
-            btnBack.BackColor = SystemColors.ActiveBorder;
+            btnBack.BackColor = Color.FromArgb(108, 117, 125);
+            btnBack.Cursor = Cursors.Hand;
             btnBack.Dock = DockStyle.Fill;
-            btnBack.Location = new Point(3, 3);
+            btnBack.FlatAppearance.BorderSize = 0;
+            btnBack.FlatAppearance.MouseOverBackColor = Color.FromArgb(130, 139, 147);
+            btnBack.FlatStyle = FlatStyle.Flat;
+            btnBack.Font = new Font("Segoe UI", 10.5F);
+            btnBack.ForeColor = Color.White;
+            btnBack.Location = new Point(15, 13);
             btnBack.Name = "btnBack";
-            btnBack.Size = new Size(225, 59);
+            btnBack.Size = new Size(274, 38);
             btnBack.TabIndex = 1;
             btnBack.Text = "Terug naar medewerkers paneel";
             btnBack.UseVisualStyleBackColor = false;
@@ -111,24 +126,29 @@
             // 
             // spltAdminLayout
             // 
+            spltAdminLayout.BackColor = Color.FromArgb(45, 45, 48);
             spltAdminLayout.Dock = DockStyle.Fill;
-            spltAdminLayout.Location = new Point(3, 74);
+            spltAdminLayout.Location = new Point(0, 64);
+            spltAdminLayout.Margin = new Padding(0);
             spltAdminLayout.Name = "spltAdminLayout";
             // 
             // spltAdminLayout.Panel1
             // 
+            spltAdminLayout.Panel1.BackColor = Color.FromArgb(45, 45, 48);
             spltAdminLayout.Panel1.Controls.Add(pnlTabSideBarAdmin);
             spltAdminLayout.Panel1MinSize = 15;
             // 
             // spltAdminLayout.Panel2
             // 
+            spltAdminLayout.Panel2.BackColor = Color.FromArgb(244, 245, 247);
             spltAdminLayout.Panel2MinSize = 35;
-            spltAdminLayout.Size = new Size(1156, 401);
-            spltAdminLayout.SplitterDistance = 333;
+            spltAdminLayout.Size = new Size(1162, 414);
+            spltAdminLayout.SplitterDistance = 260;
             spltAdminLayout.TabIndex = 1;
             // 
             // pnlTabSideBarAdmin
             // 
+            pnlTabSideBarAdmin.BackColor = Color.FromArgb(45, 45, 48);
             pnlTabSideBarAdmin.ColumnCount = 1;
             pnlTabSideBarAdmin.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             pnlTabSideBarAdmin.Controls.Add(btnMenuCars, 0, 0);
@@ -142,126 +162,208 @@
             pnlTabSideBarAdmin.Controls.Add(btnMenuLogs, 0, 8);
             pnlTabSideBarAdmin.Dock = DockStyle.Fill;
             pnlTabSideBarAdmin.Location = new Point(0, 0);
+            pnlTabSideBarAdmin.Margin = new Padding(0);
             pnlTabSideBarAdmin.Name = "pnlTabSideBarAdmin";
+            pnlTabSideBarAdmin.Padding = new Padding(0, 8, 0, 8);
             pnlTabSideBarAdmin.RowCount = 9;
-            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
-            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
-            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
-            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
-            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
-            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
-            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
-            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
-            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
-            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            pnlTabSideBarAdmin.Size = new Size(333, 401);
+            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 11.1111F));
+            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 11.1111F));
+            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 11.1111F));
+            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 11.1111F));
+            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 11.1111F));
+            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 11.1111F));
+            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 11.1111F));
+            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 11.1111F));
+            pnlTabSideBarAdmin.RowStyles.Add(new RowStyle(SizeType.Percent, 11.1111F));
+            pnlTabSideBarAdmin.Size = new Size(260, 414);
             pnlTabSideBarAdmin.TabIndex = 0;
             // 
             // btnMenuCars
             // 
-            btnMenuCars.BackColor = SystemColors.ActiveBorder;
+            btnMenuCars.BackColor = Color.FromArgb(45, 45, 48);
+            btnMenuCars.Cursor = Cursors.Hand;
             btnMenuCars.Dock = DockStyle.Fill;
-            btnMenuCars.Location = new Point(3, 3);
+            btnMenuCars.FlatAppearance.BorderSize = 0;
+            btnMenuCars.FlatAppearance.MouseOverBackColor = Color.FromArgb(63, 63, 70);
+            btnMenuCars.FlatStyle = FlatStyle.Flat;
+            btnMenuCars.Font = new Font("Segoe UI", 10.5F);
+            btnMenuCars.ForeColor = Color.White;
+            btnMenuCars.Location = new Point(0, 8);
+            btnMenuCars.Margin = new Padding(0);
             btnMenuCars.Name = "btnMenuCars";
-            btnMenuCars.Size = new Size(327, 38);
+            btnMenuCars.Padding = new Padding(24, 0, 0, 0);
+            btnMenuCars.Size = new Size(260, 44);
             btnMenuCars.TabIndex = 0;
             btnMenuCars.Text = "Auto's ";
+            btnMenuCars.TextAlign = ContentAlignment.MiddleLeft;
             btnMenuCars.UseVisualStyleBackColor = false;
             btnMenuCars.Click += ShowCorrectMenu;
             // 
             // btnMenuInvoices
             // 
-            btnMenuInvoices.BackColor = SystemColors.ActiveBorder;
+            btnMenuInvoices.BackColor = Color.FromArgb(45, 45, 48);
+            btnMenuInvoices.Cursor = Cursors.Hand;
             btnMenuInvoices.Dock = DockStyle.Fill;
-            btnMenuInvoices.Location = new Point(3, 47);
+            btnMenuInvoices.FlatAppearance.BorderSize = 0;
+            btnMenuInvoices.FlatAppearance.MouseOverBackColor = Color.FromArgb(63, 63, 70);
+            btnMenuInvoices.FlatStyle = FlatStyle.Flat;
+            btnMenuInvoices.Font = new Font("Segoe UI", 10.5F);
+            btnMenuInvoices.ForeColor = Color.White;
+            btnMenuInvoices.Location = new Point(0, 52);
+            btnMenuInvoices.Margin = new Padding(0);
             btnMenuInvoices.Name = "btnMenuInvoices";
-            btnMenuInvoices.Size = new Size(327, 38);
+            btnMenuInvoices.Padding = new Padding(24, 0, 0, 0);
+            btnMenuInvoices.Size = new Size(260, 44);
             btnMenuInvoices.TabIndex = 1;
             btnMenuInvoices.Text = "Facturen";
+            btnMenuInvoices.TextAlign = ContentAlignment.MiddleLeft;
             btnMenuInvoices.UseVisualStyleBackColor = false;
             btnMenuInvoices.Click += ShowCorrectMenu;
             // 
             // btnMenuCustomers
             // 
-            btnMenuCustomers.BackColor = SystemColors.ActiveBorder;
+            btnMenuCustomers.BackColor = Color.FromArgb(45, 45, 48);
+            btnMenuCustomers.Cursor = Cursors.Hand;
             btnMenuCustomers.Dock = DockStyle.Fill;
-            btnMenuCustomers.Location = new Point(3, 91);
+            btnMenuCustomers.FlatAppearance.BorderSize = 0;
+            btnMenuCustomers.FlatAppearance.MouseOverBackColor = Color.FromArgb(63, 63, 70);
+            btnMenuCustomers.FlatStyle = FlatStyle.Flat;
+            btnMenuCustomers.Font = new Font("Segoe UI", 10.5F);
+            btnMenuCustomers.ForeColor = Color.White;
+            btnMenuCustomers.Location = new Point(0, 96);
+            btnMenuCustomers.Margin = new Padding(0);
             btnMenuCustomers.Name = "btnMenuCustomers";
-            btnMenuCustomers.Size = new Size(327, 38);
+            btnMenuCustomers.Padding = new Padding(24, 0, 0, 0);
+            btnMenuCustomers.Size = new Size(260, 44);
             btnMenuCustomers.TabIndex = 2;
             btnMenuCustomers.Text = "Klanten";
+            btnMenuCustomers.TextAlign = ContentAlignment.MiddleLeft;
             btnMenuCustomers.UseVisualStyleBackColor = false;
             btnMenuCustomers.Click += ShowCorrectMenu;
             // 
             // btnMenuEmployees
             // 
-            btnMenuEmployees.BackColor = SystemColors.ActiveBorder;
+            btnMenuEmployees.BackColor = Color.FromArgb(45, 45, 48);
+            btnMenuEmployees.Cursor = Cursors.Hand;
             btnMenuEmployees.Dock = DockStyle.Fill;
-            btnMenuEmployees.Location = new Point(3, 135);
+            btnMenuEmployees.FlatAppearance.BorderSize = 0;
+            btnMenuEmployees.FlatAppearance.MouseOverBackColor = Color.FromArgb(63, 63, 70);
+            btnMenuEmployees.FlatStyle = FlatStyle.Flat;
+            btnMenuEmployees.Font = new Font("Segoe UI", 10.5F);
+            btnMenuEmployees.ForeColor = Color.White;
+            btnMenuEmployees.Location = new Point(0, 140);
+            btnMenuEmployees.Margin = new Padding(0);
             btnMenuEmployees.Name = "btnMenuEmployees";
-            btnMenuEmployees.Size = new Size(327, 38);
+            btnMenuEmployees.Padding = new Padding(24, 0, 0, 0);
+            btnMenuEmployees.Size = new Size(260, 44);
             btnMenuEmployees.TabIndex = 3;
             btnMenuEmployees.Text = "Medewerkers";
+            btnMenuEmployees.TextAlign = ContentAlignment.MiddleLeft;
             btnMenuEmployees.UseVisualStyleBackColor = false;
             btnMenuEmployees.Click += ShowCorrectMenu;
             // 
             // btnMenuStock
             // 
-            btnMenuStock.BackColor = SystemColors.ActiveBorder;
+            btnMenuStock.BackColor = Color.FromArgb(45, 45, 48);
+            btnMenuStock.Cursor = Cursors.Hand;
             btnMenuStock.Dock = DockStyle.Fill;
-            btnMenuStock.Location = new Point(3, 179);
+            btnMenuStock.FlatAppearance.BorderSize = 0;
+            btnMenuStock.FlatAppearance.MouseOverBackColor = Color.FromArgb(63, 63, 70);
+            btnMenuStock.FlatStyle = FlatStyle.Flat;
+            btnMenuStock.Font = new Font("Segoe UI", 10.5F);
+            btnMenuStock.ForeColor = Color.White;
+            btnMenuStock.Location = new Point(0, 184);
+            btnMenuStock.Margin = new Padding(0);
             btnMenuStock.Name = "btnMenuStock";
-            btnMenuStock.Size = new Size(327, 38);
+            btnMenuStock.Padding = new Padding(24, 0, 0, 0);
+            btnMenuStock.Size = new Size(260, 44);
             btnMenuStock.TabIndex = 4;
             btnMenuStock.Text = "Voorraad en reserveringen";
+            btnMenuStock.TextAlign = ContentAlignment.MiddleLeft;
             btnMenuStock.UseVisualStyleBackColor = false;
             btnMenuStock.Click += ShowCorrectMenu;
             // 
             // btnMenuPlanning
             // 
-            btnMenuPlanning.BackColor = SystemColors.ActiveBorder;
+            btnMenuPlanning.BackColor = Color.FromArgb(45, 45, 48);
+            btnMenuPlanning.Cursor = Cursors.Hand;
             btnMenuPlanning.Dock = DockStyle.Fill;
-            btnMenuPlanning.Location = new Point(3, 223);
+            btnMenuPlanning.FlatAppearance.BorderSize = 0;
+            btnMenuPlanning.FlatAppearance.MouseOverBackColor = Color.FromArgb(63, 63, 70);
+            btnMenuPlanning.FlatStyle = FlatStyle.Flat;
+            btnMenuPlanning.Font = new Font("Segoe UI", 10.5F);
+            btnMenuPlanning.ForeColor = Color.White;
+            btnMenuPlanning.Location = new Point(0, 228);
+            btnMenuPlanning.Margin = new Padding(0);
             btnMenuPlanning.Name = "btnMenuPlanning";
-            btnMenuPlanning.Size = new Size(327, 38);
+            btnMenuPlanning.Padding = new Padding(24, 0, 0, 0);
+            btnMenuPlanning.Size = new Size(260, 44);
             btnMenuPlanning.TabIndex = 5;
             btnMenuPlanning.Text = "Roosters";
+            btnMenuPlanning.TextAlign = ContentAlignment.MiddleLeft;
             btnMenuPlanning.UseVisualStyleBackColor = false;
             btnMenuPlanning.Click += ShowCorrectMenu;
             // 
             // btnMenuDashboard
             // 
-            btnMenuDashboard.BackColor = SystemColors.ActiveBorder;
+            btnMenuDashboard.BackColor = Color.FromArgb(45, 45, 48);
+            btnMenuDashboard.Cursor = Cursors.Hand;
             btnMenuDashboard.Dock = DockStyle.Fill;
-            btnMenuDashboard.Location = new Point(3, 267);
+            btnMenuDashboard.FlatAppearance.BorderSize = 0;
+            btnMenuDashboard.FlatAppearance.MouseOverBackColor = Color.FromArgb(63, 63, 70);
+            btnMenuDashboard.FlatStyle = FlatStyle.Flat;
+            btnMenuDashboard.Font = new Font("Segoe UI", 10.5F);
+            btnMenuDashboard.ForeColor = Color.White;
+            btnMenuDashboard.Location = new Point(0, 272);
+            btnMenuDashboard.Margin = new Padding(0);
             btnMenuDashboard.Name = "btnMenuDashboard";
-            btnMenuDashboard.Size = new Size(327, 38);
+            btnMenuDashboard.Padding = new Padding(24, 0, 0, 0);
+            btnMenuDashboard.Size = new Size(260, 44);
             btnMenuDashboard.TabIndex = 6;
             btnMenuDashboard.Text = "Prestatie dashboard";
+            btnMenuDashboard.TextAlign = ContentAlignment.MiddleLeft;
             btnMenuDashboard.UseVisualStyleBackColor = false;
             btnMenuDashboard.Click += ShowCorrectMenu;
             // 
             // btnMenuOpeningTimes
             // 
-            btnMenuOpeningTimes.BackColor = SystemColors.ActiveBorder;
+            btnMenuOpeningTimes.BackColor = Color.FromArgb(45, 45, 48);
+            btnMenuOpeningTimes.Cursor = Cursors.Hand;
             btnMenuOpeningTimes.Dock = DockStyle.Fill;
-            btnMenuOpeningTimes.Location = new Point(3, 311);
+            btnMenuOpeningTimes.FlatAppearance.BorderSize = 0;
+            btnMenuOpeningTimes.FlatAppearance.MouseOverBackColor = Color.FromArgb(63, 63, 70);
+            btnMenuOpeningTimes.FlatStyle = FlatStyle.Flat;
+            btnMenuOpeningTimes.Font = new Font("Segoe UI", 10.5F);
+            btnMenuOpeningTimes.ForeColor = Color.White;
+            btnMenuOpeningTimes.Location = new Point(0, 316);
+            btnMenuOpeningTimes.Margin = new Padding(0);
             btnMenuOpeningTimes.Name = "btnMenuOpeningTimes";
-            btnMenuOpeningTimes.Size = new Size(327, 38);
+            btnMenuOpeningTimes.Padding = new Padding(24, 0, 0, 0);
+            btnMenuOpeningTimes.Size = new Size(260, 44);
             btnMenuOpeningTimes.TabIndex = 7;
             btnMenuOpeningTimes.Text = "Openingstijden";
+            btnMenuOpeningTimes.TextAlign = ContentAlignment.MiddleLeft;
             btnMenuOpeningTimes.UseVisualStyleBackColor = false;
             btnMenuOpeningTimes.Click += ShowCorrectMenu;
             // 
             // btnMenuLogs
             // 
-            btnMenuLogs.BackColor = SystemColors.ActiveBorder;
+            btnMenuLogs.BackColor = Color.FromArgb(45, 45, 48);
+            btnMenuLogs.Cursor = Cursors.Hand;
             btnMenuLogs.Dock = DockStyle.Fill;
-            btnMenuLogs.Location = new Point(3, 355);
+            btnMenuLogs.FlatAppearance.BorderSize = 0;
+            btnMenuLogs.FlatAppearance.MouseOverBackColor = Color.FromArgb(63, 63, 70);
+            btnMenuLogs.FlatStyle = FlatStyle.Flat;
+            btnMenuLogs.Font = new Font("Segoe UI", 10.5F);
+            btnMenuLogs.ForeColor = Color.White;
+            btnMenuLogs.Location = new Point(0, 360);
+            btnMenuLogs.Margin = new Padding(0);
             btnMenuLogs.Name = "btnMenuLogs";
-            btnMenuLogs.Size = new Size(327, 43);
+            btnMenuLogs.Padding = new Padding(24, 0, 0, 0);
+            btnMenuLogs.Size = new Size(260, 46);
             btnMenuLogs.TabIndex = 8;
             btnMenuLogs.Text = "Logs";
+            btnMenuLogs.TextAlign = ContentAlignment.MiddleLeft;
             btnMenuLogs.UseVisualStyleBackColor = false;
             btnMenuLogs.Click += ShowCorrectMenu;
             // 
@@ -269,6 +371,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(244, 245, 247);
             ClientSize = new Size(1162, 478);
             Controls.Add(pnlTabLayoutAdmin);
             Name = "frmAdmin";

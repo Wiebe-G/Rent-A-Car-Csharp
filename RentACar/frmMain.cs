@@ -25,6 +25,7 @@ namespace RentACar
             btnOpenProfileForm.Text = $"{_user.fname} {_user.lname}";
             btnOpenEmployeePanel.Enabled = _user.role == "customer" ? false : true;
             btnOpenEmployeePanel.Visible = _user.role == "customer" ? false : true;
+            ShowCustomerForm();
         }
 
         internal void GetCorrectRole()
@@ -73,25 +74,20 @@ namespace RentACar
             user.Show();
         }
 
-        private void btnOpenOpeningHours_Click(object sender, EventArgs e)
+        private void ShowCustomerForm()
         {
-            if (_openingTimesControl == null)
+            frmCustomer customer = new(_user)
             {
-                _openingTimesControl = new userCtrlAdminOpeningTimes(canEdit: false)
-                {
-                    Dock = DockStyle.Fill,
-                    Margin = new Padding(0),
-                    Visible = false
-                };
+                TopLevel = false,
+                FormBorderStyle = FormBorderStyle.None,
+                Dock = DockStyle.Fill
+            };
 
-                pnlTabLayoutMainForm.Controls.Add(_openingTimesControl, 0, 1);
-            }
-
-            _openingTimesControl.Visible = !_openingTimesControl.Visible;
-            _openingTimesControl.BringToFront();
-            btnOpenOpeningHours.Text = _openingTimesControl.Visible
-                ? "Terug"
-                : "Openingstijden";
+            pnlCustomer.Controls.Clear();
+            pnlCustomer.Controls.Add(customer);
+            pnlCustomer.Visible = true;
+            pnlCustomer.BringToFront();
+            customer.Show();
         }
     }
 }
