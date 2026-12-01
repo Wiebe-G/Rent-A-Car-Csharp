@@ -210,7 +210,8 @@ namespace RentACar
                     @"SELECT c.id AS Id, c.merk AS Merk, c.model AS Model, c.kenteken AS Kenteken,
                              c.type AS Type, c.dagprijs AS Dagprijs,
                              CASE
-                                 WHEN c.Status = 'Onderhoud' THEN 'Onderhoud'
+                                 WHEN c.Status = 'onderhoud' THEN 'Onderhoud'
+                                 WHEN c.Status = 'buiten gebruik' THEN 'Buiten gebruik'
                                  WHEN EXISTS (SELECT 1 FROM reservering_car rc
                                               JOIN reservering r ON r.id = rc.reservering_id
                                               WHERE rc.car_id = c.id AND r.startdate < @eind AND r.enddate > @start)
@@ -233,7 +234,7 @@ namespace RentACar
                 using MySqlTransaction tx = conn.BeginTransaction();
 
                 object? dagprijsValue = Scalar(conn, tx,
-                    "SELECT dagprijs FROM car WHERE id = @car AND Status <> 'Onderhoud' FOR UPDATE",
+                    "SELECT dagprijs FROM car WHERE id = @car AND Status NOT IN ('onderhoud', 'buiten gebruik') FOR UPDATE",
                     ("@car", carId));
                 if (dagprijsValue == null)
                 {
@@ -266,6 +267,10 @@ namespace RentACar
                 NonQuery(conn, tx,
                     "INSERT INTO reservering_car (reservering_id, car_id) VALUES (@reservering, @car)",
                     ("@reservering", reserveringId), ("@car", carId));
+
+                NonQuery(conn, tx,
+                    "UPDATE car SET Status = 'verhuurd' WHERE id = @car AND @start <= NOW() AND @eind > NOW()",
+                    ("@car", carId), ("@start", start), ("@eind", end));
 
                 tx.Commit();
                 return true;
@@ -795,7 +800,7 @@ namespace RentACar
                     "Betaald" or "Lopend" or "Ja" => Color.FromArgb(25, 135, 84),
                     "Open" => Color.FromArgb(214, 118, 0),
                     "Gepland" => AccentColor,
-                    "Nee" => DangerColor,
+                    "Nee" or "Buiten gebruik" => DangerColor,
                     "Afgelopen" or "Onderhoud" => MutedText,
                     _ => null
                 };
